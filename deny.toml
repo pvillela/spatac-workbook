@@ -1,0 +1,56 @@
+# `cargo deny check advisories`: fails on any RustSec advisory against a crate in Cargo.lock,
+# unless it is listed below with the reason it cannot reach the tools. Licences are checked by
+# cargo-about (about.toml), not here.
+#
+# Review every entry whenever umya-spreadsheet or zip changes version, or the tools start using
+# zip in a new way: an entry that no longer matches is reported, and should then be removed.
+
+[graph]
+# The same targets as about.toml: only what ships.
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]
+
+[advisories]
+ignore = [
+    # zip 8.6.0. All are fixed in zip 9, which cannot be used until umya-spreadsheet 4.0 is stable
+    # (3.1.1 requires zip ^8.6.0; 4.0.0-beta.1 requires ^9.0.5).
+    #
+    # How zip is used. The tools (src/diff/protection.rs, src/investment_plan/fonts.rs) and
+    # umya-spreadsheet (reader/xlsx.rs, reader/driver.rs) open a workbook with
+    # `ZipArchive::new`, which indexes it by its central directory, then read the parts they need
+    # (xl/workbook.xml, xl/styles.xml, the sheets) with `by_name` or `by_index` into memory, and
+    # parse them as XML. umya-spreadsheet writes a workbook with `ZipWriter`. Nothing ever unpacks
+    # an archive onto the disk, and no zip feature but `deflate` is built.
+
+    # These five are flaws in unpacking onto the disk: `ZipArchive::extract` (and
+    # `ZipStreamReader::extract`) creating files, symbolic links and permissions from what the
+    # archive says. Reading an entry into memory creates nothing, follows no link and applies no
+    # permission, so an archive's symlink entries, paths and SUID/SGID bits are never acted on.
+    { id = "RUSTSEC-2026-0367", reason = "SUID/SGID bits kept by extract; nothing is extracted to disk" },
+    { id = "RUSTSEC-2026-0368", reason = "symlinks created by extract escape the destination; nothing is extracted to disk" },
+    { id = "RUSTSEC-2026-0369", reason = "extract applies permissions through symlinks; nothing is extracted to disk" },
+    { id = "RUSTSEC-2026-0429", reason = "extract aborts on a large symlink entry; nothing is extracted to disk" },
+    { id = "RUSTSEC-2026-0546", reason = "extract writes through absolute or chained symlinks; nothing is extracted to disk" },
+
+    # `ZipStreamReader` reads an archive front to back by its local headers, whose names can
+    # differ from the central directory's. `ZipArchive` looks entries up in the central directory,
+    # so a part is always found under the name every other reader of the file sees.
+    { id = "RUSTSEC-2026-0548", reason = "local-header name differential in ZipStreamReader; only ZipArchive is used" },
+
+    # Zip AES decryption is compiled only with the `aes-crypto` feature, which is not built; an
+    # AES-encrypted entry is refused as unsupported. An .xlsx never uses zip encryption: an
+    # encrypted Office file is a CFB container instead, which umya-spreadsheet handles with its
+    # own AES code, not zip's.
+    { id = "RUSTSEC-2026-0545", reason = "zip AES authentication not checked; aes-crypto is not built" },
+
+    # The Shrink, Reduce and Implode decoders are compiled only with the `legacy-zip` feature,
+    # which is not built; such an entry is refused as unsupported. Excel and LibreOffice write
+    # Deflate only.
+    { id = "RUSTSEC-2026-0547", reason = "legacy decoders preallocate a declared size; legacy-zip is not built" },
+
+    # chrono: unmaintained, with no known vulnerability. The risk is that a flaw found later is not
+    # fixed. The tools use it for today's date in the computer's time zone and to check a
+    # YYYY-MM-DD date given on the command line; umya-spreadsheet uses it for date cells, 4.0 beta included, so it stays in
+    # the build whatever the tools use. The tools' own use can move to jiff with the
+    # umya-spreadsheet 4.0 upgrade.
+    { id = "RUSTSEC-2026-0543", reason = "unmaintained, no known flaw; required by umya-spreadsheet" },
+]

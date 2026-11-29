@@ -15,6 +15,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The workbook's **Adjustments** tab (design 14): the Board's changes to the RFS, each a move
   between years, an addition or a removal, with its reason, in four blocks by approval year.
   Amounts move at the RFS's own short-term and long-term inflation rates.
+- CI checks every dependency against the RustSec advisories (`cargo deny check advisories`).
+  `deny.toml` records the advisories that cannot reach the tools and why: eight against zip 8.6.0
+  (fixed in zip 9, which waits on umya-spreadsheet 4.0) and chrono's unmaintained notice.
 
 ### Changed
 

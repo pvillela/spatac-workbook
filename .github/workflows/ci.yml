@@ -28,6 +28,12 @@ jobs:
         run: cargo clippy --all-targets --all-features -- -D warnings
       - name: Test every target and feature
         run: cargo test --all-targets --all-features
+      # Fails on a RustSec advisory against any crate in Cargo.lock that deny.toml does not
+      # explain. Advisories are published daily, so this can fail with no change to the code.
+      - name: Check dependencies against the RustSec advisories
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check advisories
       # The cheapest rename detector the crate has: a broken intra-doc link is a `warning`, not an
       # error, so without these flags `cargo doc` would stay green while a type lost its only path.
       #
