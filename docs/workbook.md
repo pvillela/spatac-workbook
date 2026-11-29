@@ -4,13 +4,13 @@
 
 | Tab | What it holds |
 |---|---|
-| **README** | A short guide to the tabs and colours, with a link to this documentation. |
-| **Expenditures** | Every RFS component, one row each, plus Spatac's own rows. For each: the current year's approved amount, actual spending, estimates and working notes; and for every year of the RFS, the RFS amount with the Board's adjustments applied, which the plan uses. |
+| **README** | A short guide to the tabs and cell colouring conventions, with a link to this documentation. |
+| **Expenditures** | Every RFS component, one row each, plus Spatac's own rows. For each: the current year's approved amount, actual spending, estimates and working notes; and for every year of the RFS, the RFS amount with the Board's adjustments applied. Adjusted RFS items are highlighted with a light orange background. |
 | **Adjustments** | The Board's changes to the RFS, each with its reason: amounts moved between years, added or removed. |
-| **Medium_Term_Cashflow** | The Investment Plan: six years of cash in and out, and the investments planned to keep cash at the minimum target. |
+| **Medium_Term_Cashflow** | The Investment Plan: six years of cash in and out, and the investments planned to meet expected expenditures and keep cash at the minimum target. |
 | **Schedule_of_Investments** | Investments held and planned, each with its cash flows by year. |
 | **Projected_Balances** | The reserve fund balance year by year to the end of the RFS: the RFS's own projection recomputed and checked against RFS_cashflow, and a what-if section to forecast the impact of actuals and Spatac adjustments. |
-| **RFS_info**, **RFS_fvalues**, **RFS_cashflow** | The vendor's RFS spreadsheet, pasted in unchanged: the component inventory, the future value of each component's costs by year, and the cash flow summary. |
+| **RFS_info**, **RFS_fvalues**, **RFS_cashflow** | The vendor's RFS spreadsheet's tabs, pasted in unchanged: the component inventory, the future value of each component's costs by year, and the cash flow summary. |
 | **Settings** | The base year (the current year), the minimum target cash balance and the year whose dollars it is stated in, the interest rate assumed for planned investments, the number of years the RFS applies its short-term inflation and interest rates, and the years between RFS updates. |
 
 ## Colours
@@ -64,7 +64,7 @@ items whose estimate changed:
 
 - Type the **new full amount**, never a difference. It can be a formula, such as
   `=MAX(J8,K8)`.
-- A **blank** cell means "no change": the item keeps its previous estimate.
+- A **blank/empty** cell means "no change": the item keeps its previous estimate.
 - A **0** means the item is now expected to cost nothing that year, for example because it was
   deferred. It shows as `0`, so it cannot be mistaken for a blank.
 

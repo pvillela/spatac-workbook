@@ -3,24 +3,24 @@
 Once a year, in mid to late January, the workbook moves forward a year. The base year goes
 from, say, 2026 to 2027: 2027 becomes the current year and 2028 the next year. Do it once the
 prior year's closing figures are in and the Board's November decisions for the new year are
-recorded on the Adjustments tab.
+recorded on the *Adjustments* tab.
 
-**The order matters.** Expenditures' next-year column shows the year after the base year.
-Copy it while it still shows the new year, which means before changing the base year.
+**The order matters.** You must update each tab in the order they are listed below.
 
 ## Before you start
 
 1. Save the workbook under the new date, such as `Spatac-20270120.xlsx`. The previous file is the
    record of last year.
-2. Unprotect Expenditures, Medium_Term_Cashflow, Schedule_of_Investments and Projected_Balances.
+2. Unprotect *Expenditures*, *Medium_Term_Cashflow*, *Schedule_of_Investments* and *Projected_Balances*.
 
-## Expenditures
+## 1. Expenditures tab
 
 1. **Approved for the new year.** Copy the **next year** column (S, from row 8 down to the row
    above ▼ End) and paste **values only** into **Approved** (column L).
+   
    - Excel: Paste Special › Values.
    - LibreOffice: Paste Special › Values Only.
-
+   
    This is the RFS amount with the Board's adjustments: what the Board approved in November,
    for every item.
 2. **Clear** the old year's inputs: Actuals to date (M), Mid-year estimate (N) and Late-year
@@ -28,22 +28,24 @@ Copy it while it still shows the new year, which means before changing the base 
 3. **Working notes** (Q): clear or shorten the notes that were about the year just ended.
 4. Update the "as of" notes in row 6.
 
-## Adjustments
+## 2. Adjustments tab
 
 Changes approved from now on go in the **next block** ("Approved in 2027" after the 2027
 rollover). The earlier blocks stay as they are: all blocks apply together. The adjustments are
 not moved or cleared at the rollover; only a [new RFS](new-rfs.md) empties the blocks.
 
-## Settings
+## 3. Settings tab
 
 Change **Base year** (B4) to the new year. Every year heading and RFS lookup moves with it.
 
-Then, on Expenditures, **fold the year just ended** in the adjusted block: select its column
-(for example "Adjusted 2026"), then Data › Group and Outline › Group (Excel: Data › Group), so
+## 4. Expenditures tab
+
+Then, on *Expenditures*, **fold the year just ended** in the adjusted expenditures block: select its column
+(for example the entire column for "2026"), then Data › Group and Outline › Group (Excel: Data › Group), so
 that it joins the folded past years, and collapse the group with its **−** button. Past years
 do not affect the plan; folding only keeps them out of the way.
 
-## Medium_Term_Cashflow
+## 5. Medium_Term_Cashflow tab
 
 Each year column has its own year, typed in row 3, and keeps its figures when the base year
 changes. Rolling forward means removing the year just ended and adding a new last year. Until
@@ -70,7 +72,7 @@ you do, the red check in A2 says the first year column is not the base year.
    closing financial statements.
 6. Check that A2 is empty, then update the date in the title (A1).
 
-## Schedule_of_Investments
+## 6. Schedule_of_Investments tab
 
 1. For each investment that matured last year, clear its yellow cells (A–E and G), or delete
    its row.
@@ -79,16 +81,11 @@ you do, the red check in A2 says the first year column is not the base year.
    from the row above. Never delete the Held label row or the ▼ End row.
 3. Update the "as at" date in the title (A1).
 
-## Projected_Balances
+## 7. Projected_Balances tab
 
 Type the new year's **opening balance** (P5) from the prior year's financial statements: cash,
 less payables and accrued liabilities, plus investment principal and accrued interest. The
-what-if now starts in the new year.
-
-The November 2026 workbook was delivered with P5 seeded from the old simulator's projected
-closing balance for 2025, worked out from the 2024 audited closing balance and the 2025 actual
-expenditures. Replace it
-with the figure from the 2025 financial statements once they are available.
+what-if block now starts in the new year.
 
 ## Finish
 

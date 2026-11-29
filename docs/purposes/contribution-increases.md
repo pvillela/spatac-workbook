@@ -2,8 +2,8 @@
 
 The current funding plan fixes contributions until the next RFS. After that, the next study
 will set new increases, and it helps to know ahead of time roughly what they will need to be.
-**Projected_Balances** answers this. Its what-if projection (columns O–Z) projects the fund on
-Spatac's plan with the contribution increases you choose, and shows how close the balance comes
+**Projected_Balances** answers this. Its what-if section (columns O–Z) projects the fund based on
+Spatac's expenditure adjustments with the contribution increases you choose, and shows how close the balances come
 to the minimum.
 
 ## The inputs (yellow, P4:P10, above the what-if)
