@@ -22,11 +22,14 @@ The workbook is not merged automatically. When someone edits a copy while you ed
 the master:
 
 1. Ensure you have the file they started from as well as their edited copy.
-2. Compare the two, e.g.:
+2. Compare the two, for example:
 
    ```
-   xlsx-diff Spatac-20261121.xlsx Spatac-20261121-AP.xlsx -o diff-20261121-AP.md
+   xlsx-diff-v1_0_0 Spatac-20261121.xlsx Spatac-20261121-AP.xlsx -o diff-20261121-AP.md
    ```
+
+   Each tool's name carries its version: type your copy's name (see
+   [Installing the tools](../tools/install.md)).
 
    The output report lists every cell they changed, with the old and new formula or value, and every
    comment they added.
@@ -35,7 +38,8 @@ the master:
 
 ## After saving in a different application
 
-Both Excel and LibreOffice Calc rewrite parts of the file it does not need to: styles, number formats and
-column widths. Run `xlsx-diff` and/or `xlsx-diff --no-formats` to compare the file before and after changes.
-Leaving out formats, the report shows only changes in data and structure. If it lists formula or value changes nobody
-made, investigate before carrying on.
+Both Excel and LibreOffice Calc rewrite parts of the file they do not need to: styles, number
+formats and column widths. Run [`xlsx-diff`](../tools/xlsx-diff.md), with or without
+`--no-formats`, to compare the file before and after the save. Leaving out formats, the report
+shows only changes in data and structure. If it lists formula or value changes nobody made,
+investigate before carrying on.

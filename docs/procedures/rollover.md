@@ -11,16 +11,17 @@ recorded on the *Adjustments* tab.
 
 1. Save the workbook under the new date, such as `Spatac-20270120.xlsx`. The previous file is the
    record of last year.
-2. Unprotect *Expenditures*, *Medium_Term_Cashflow*, *Schedule_of_Investments* and *Projected_Balances*.
+2. Unprotect *Expenditures*. The other tabs stay protected: everything the rollover changes on
+   them is a yellow cell.
 
-## 1. Expenditures tab
+## 1. *Expenditures* tab
 
 1. **Approved for the new year.** Copy the **next year** column (S, from row 8 down to the row
    above ▼ End) and paste **values only** into **Approved** (column L).
-   
+
    - Excel: Paste Special › Values.
    - LibreOffice: Paste Special › Values Only.
-   
+
    This is the RFS amount with the Board's adjustments: what the Board approved in November,
    for every item.
 2. **Clear** the old year's inputs: Actuals to date (M), Mid-year estimate (N) and Late-year
@@ -28,60 +29,75 @@ recorded on the *Adjustments* tab.
 3. **Working notes** (Q): clear or shorten the notes that were about the year just ended.
 4. Update the "as of" notes in row 6.
 
-## 2. Adjustments tab
+## 2. *Adjustments* tab
 
-Changes approved from now on go in the **next block** ("Approved in 2027" after the 2027
-rollover). The earlier blocks stay as they are: all blocks apply together. The adjustments are
-not moved or cleared at the rollover; only a [new RFS](new-rfs.md) empties the blocks.
+Changes approved from now on go in the **next block** (for example, "Approved in 2027" after
+the 2027 rollover). The earlier blocks stay as they are: all blocks apply together. The
+adjustments are not moved or cleared at the rollover; only a [new RFS](new-rfs.md) empties the
+blocks.
 
-## 3. Settings tab
+## 3. *Settings* tab
 
-Change **Base year** (B4) to the new year. Every year heading and RFS lookup moves with it.
+Change **Base year** (B4) to the new year. Every year heading and RFS lookup moves with it,
+*Medium_Term_Cashflow*'s year columns included.
 
-## 4. Expenditures tab
+## 4. *Expenditures* tab
 
-Then, on *Expenditures*, **fold the year just ended** in the adjusted expenditures block: select its column
-(for example the entire column for "2026"), then Data › Group and Outline › Group (Excel: Data › Group), so
-that it joins the folded past years, and collapse the group with its **−** button. Past years
-do not affect the plan; folding only keeps them out of the way.
+Then, on *Expenditures*, **fold the year just ended** in the adjusted expenditures block:
+select its whole column (for example, the column headed "2026"), then Data › Group (LibreOffice:
+Data › Group and Outline › Group), so that it joins the folded past years, and collapse the
+group with its **−** button. Past years do not affect the plan; folding only keeps them out of
+the way.
 
-## 5. Medium_Term_Cashflow tab
+Protect *Expenditures* again.
 
-Each year column has its own year, typed in row 3, and keeps its figures when the base year
-changes. Rolling forward means removing the year just ended and adding a new last year. Until
-you do, the red check in A2 says the first year column is not the base year.
+## 5. *Medium_Term_Cashflow* tab
 
-1. **Check the old year's planned investments.** Every planned investment for the year just
-   ended (column B, rows 14–18) should have been bought and typed into Schedule_of_Investments
-   as held. Its maturities then come from there. Anything left in column B is lost in the next
+The year headings (row 3) have already moved with the base year, but the figures typed under
+them have not: column B, now headed with the new year, still holds the year just ended. Move
+the typed figures one column to the left. **Copy and paste; never cut, drag or delete cells,
+and never delete or insert columns**: moving cells rewrites the formulas that point at them.
+
+1. **Check the old year's planned investments.** Each investment bought in the year just ended
+   was typed into *Schedule_of_Investments* and taken off the planned amounts when it was
+   bought (see [Updating the plan](../purposes/investment-plan.md#updating-the-plan)). Anything
+   still in *Medium_Term_Cashflow* column B, rows 15–18, was planned but never bought, and is dropped in the next
    step.
-2. **Delete column B**, the year just ended. Everything to its right moves one column left, with
-   its year. Column B's opening cash (B5) shows `#REF!` until step 5, and so does everything
-   that follows from it: the 5-year investments (row 18), the planned new investments total
-   (row 13) and the closing cash (row 20) of every year, and on Schedule_of_Investments the
-   Planned 5-year rows. This is expected; it clears in step 5.
-3. **Insert a column** just left of the grey **▶ End** column (right-click the ▶ End column
-   heading › Insert Columns Before). Never delete the ▶ End column. Each Planned row on
-   Schedule_of_Investments shows its own grid cell, so the list now shows the years in their
-   new columns.
-4. **Fill it from the column to its left:** copy that column and paste it into the new one.
-   Then type the new year in row 3 (one more than its neighbour) and clear its yellow cells
-   (payables, the 1- to 4-year investments, the carry-over and the adjustment) or type the
-   planned figures.
-5. Type the new year's **opening cash balance** (B5) and **payables** (B6) from the prior year's
+2. **Move the typed figures one column to the left**, range by range: copy the range, paste it
+   one column to its left, then clear the cells in the range's last column (G).
+   - **D6:G6** (payables), pasted at C6;
+   - **C15:G18** (the 1- to 4-year investments), pasted at B15;
+   - **C23:G24** (the carry-over and the adjustment), pasted at B23.
+3. Type the new year's **opening cash balance** (B5) and **payables** (B6) from the prior year's
    closing financial statements.
-6. Check that A2 is empty, then update the date in the title (A1).
+4. Update the date in the title (A1).
+5. In the unlikely event that a copied range held a formula, check that it still refers to the
+   right cells, and correct it if not.
 
-## 6. Schedule_of_Investments tab
+## 6. *Schedule_of_Investments* tab
 
-1. For each investment that matured last year, clear its yellow cells (A–E and G), or delete
-   its row.
-2. Type each investment bought last year into an empty yellow row. If none is left, insert rows
-   just above the grey **▼ End of held investments** row and copy the formulas in F and H–X
-   from the row above. Never delete the Held label row or the ▼ End row.
-3. Update the "as at" date in the title (A1).
+The Held block is rolled over without moving cells, too: matured investments are cleared and
+the list is sorted to close the gaps.
 
-## 7. Projected_Balances tab
+1. **Clear** the yellow cells (A–F) of each investment that matured before the new current year.
+2. **Select** the range from A7 down to the last row of column F that holds an investment.
+3. **Sort** the selection, so that the empty rows go to the bottom:
+   - Excel: Data › Sort, with **My data has headers** unticked. Sort by **Column B** (Due) or
+     **Column C** (Purchased), smallest to largest, whichever order you prefer. Optionally, add
+     a level: then by **Column A** (Name), A to Z.
+   - LibreOffice: Data › Sort, with **Range contains column labels** unticked (Options tab).
+     Sort Key 1: **Column B** or **Column C**, ascending; optionally Sort Key 2: **Column A**,
+     ascending.
+
+   Sort only columns A–F: the calculated columns from G on follow each row's inputs by
+   themselves.
+4. Check that every investment bought last year is in the Held block. Each should have been
+   typed in when it was bought.
+5. Update the "as at" date in the title (A1).
+6. In the unlikely event that the sorted range held a formula, check that it still refers to
+   the right cells, and correct it if not.
+
+## 7. *Projected_Balances* tab
 
 Type the new year's **opening balance** (P5) from the prior year's financial statements: cash,
 less payables and accrued liabilities, plus investment principal and accrued interest. The
@@ -89,15 +105,16 @@ what-if block now starts in the new year.
 
 ## Finish
 
-1. Protect the four tabs again.
-2. Compare last year's file with this one:
+1. Check that every tab is protected again.
+2. Compare last year's file with this one, for example:
 
    ```
-   xlsx-diff Spatac-20261121.xlsx Spatac-20270120.xlsx -o rollover.md
+   xlsx-diff-v1_0_0 Spatac-20261121.xlsx Spatac-20270120.xlsx -o rollover.md
    ```
 
-   Read the report. Expect the base year, the pasted columns, the cleared inputs and the
-   recalculated totals. Nothing should have changed in a formula.
+   (Each tool's name carries its version: see [Installing the tools](../tools/install.md).)
+   Read the report. Expect the base year, the pasted columns, the cleared inputs, the sorted
+   investments and the recalculated totals. Nothing should have changed in a formula.
 3. Run [`spatac-check`](../tools/check.md) on the new file: it should find no problems.
 4. Extract the Investment Plan for approval: see
    [spatac-investment-plan](../tools/investment-plan.md).

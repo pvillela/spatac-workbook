@@ -32,7 +32,9 @@ use regex::Regex;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
-use umya_spreadsheet::structs::{Border, DefinedName, PatternValues, SheetView};
+use umya_spreadsheet::structs::{
+    Border, DefinedName, PatternValues, SheetView, VerticalAlignmentValues,
+};
 use umya_spreadsheet::{CellRawValue, Color, Workbook, Worksheet};
 
 pub const MTC: &str = "Medium_Term_Cashflow";
@@ -357,6 +359,22 @@ fn set_text(ws: &mut Worksheet, font: &FontSpec, at: &str, text: &str, bold: boo
     style.font_mut().set_bold(bold);
 }
 
+/// Spreads a Cover line over columns A:B and wraps it in a row `lines` lines tall, so that a long
+/// line is printed in full rather than cut off at column B. The height is fixed: a merged cell
+/// never grows to fit its text in Excel.
+fn paragraph(ws: &mut Worksheet, row: u32, lines: u32) {
+    ws.add_merge_cells(format!("A{row}:B{row}"));
+    let alignment = ws
+        .cell_mut(format!("A{row}").as_str())
+        .style_mut()
+        .alignment_mut();
+    alignment.set_wrap_text(true);
+    alignment.set_vertical(VerticalAlignmentValues::Top);
+    ws.row_dimension_mut(row)
+        .set_height(15.0 * f64::from(lines))
+        .set_custom_height(true);
+}
+
 /// Gives a Cover cell the input look and unlocks it: it is filled in before the plan is published.
 fn make_input(ws: &mut Worksheet, at: &str) {
     let style = ws.cell_mut(at).style_mut();
@@ -393,10 +411,11 @@ fn cover(source: &str, generated_on: &str, base_year: f64, font: &FontSpec) -> W
         &mut ws,
         font,
         "A2",
-        "The Medium-Term Cash Flow schedule required by the Reserve Fund Investment Policy (s.3.2), \
+        "The Medium-Term Cash Flow schedule required by the Reserve Fund Investment Policy, \
          with the schedule of investments.",
         false,
     );
+    paragraph(&mut ws, 2, 2);
     let rows: [(&str, String); 3] = [
         ("Source workbook", source.to_owned()),
         ("Generated", generated_on.to_owned()),
@@ -436,11 +455,12 @@ fn cover(source: &str, generated_on: &str, base_year: f64, font: &FontSpec) -> W
         &mut ws,
         font,
         "A16",
-        "The expenditures in this plan differ from the Reserve Fund Study where the Board has changed \
-         the timing or cost of a project. The reasons for those changes are described in the Spatac \
-         workbooks for the current and previous years.",
+        "The expenditures in this plan differ from the Reserve Fund Study where the Board has adjusted \
+         the timing or cost of a project. The reasons for those adjustments are described in the \
+         Spatac workbooks for the current and previous years.",
         false,
     );
+    paragraph(&mut ws, 16, 3);
     ws.column_dimension_mut("A").set_width(42.0);
     ws.column_dimension_mut("B").set_width(60.0);
     lock(&mut ws);

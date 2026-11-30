@@ -3,12 +3,15 @@
 //! [`check`] reads a saved workbook, without recalculating it, and lists every problem it finds:
 //!
 //! - **Missing formulas**: a formula column with a gap. Each column is found by its defined name,
-//!   so the check follows inserted rows. On Adjustments, a row counts when its Item cell is an
+//!   so the check follows inserted rows. On Schedule_of_Investments, a column that spans the held
+//!   and planned blocks is checked block by block, each found by its own name. On Adjustments, a row counts when its Item cell is an
 //!   input (unlocked), so a row inserted into a block and given the input look is checked too.
 //! - **Names**: a name the workbook relies on that is missing, or one that points at `#REF!`.
 //! - **Errors**: a cell whose stored result is an error (`#N/A`, `#REF!`…), as Excel or Calc
 //!   last calculated it.
 //! - **Validations**: an Adjustments input row without its dropdowns or its amount rule.
+//! - **Alarms**: a check row that has lost the conditional format that turns it red when it
+//!   disagrees with the figure it is checked against.
 //! - **Protection**: an unprotected tab (the Spatac tabs and the three RFS tabs), a formula cell
 //!   that is unlocked, or an Adjustments input cell that is locked.
 
@@ -46,6 +49,11 @@ enum Cells {
     Years,
     /// The rows whose cell in the named column is an input.
     InputRows(&'static str),
+    /// The rows of the named block, inside its frame: all but its first row (a label) and its
+    /// last (▼ End). For a column name that spans several blocks.
+    InsideBlock(&'static str),
+    /// Every row of the named block, which has no frame rows.
+    InBlock(&'static str),
 }
 
 /// The formula columns, by name.
@@ -70,6 +78,30 @@ const FORMULAS: &[(&str, Cells)] = &[
     ("MTC_RFSExpenditures", Cells::Years),
     ("MTC_RevisedExpenditures", Cells::Years),
     ("MTC_ExpVariance", Cells::Years),
+    // Schedule_of_Investments: the calculated columns of every held row, typed in or empty
+    // (design 18.9), and every column of the planned rows but the Grid # (M) and the dates (B,
+    // C), which planned investments have none of.
+    ("Inv_Term", Cells::InsideBlock("Inv_Held")),
+    ("Inv_AnnualInterest", Cells::InsideBlock("Inv_Held")),
+    ("Inv_MaturityValue", Cells::InsideBlock("Inv_Held")),
+    ("Inv_LastYearCash", Cells::InsideBlock("Inv_Held")),
+    ("Inv_PurchaseYear", Cells::InsideBlock("Inv_Held")),
+    ("Inv_DueYear", Cells::InsideBlock("Inv_Held")),
+    ("Inv_HeldFlows", Cells::Items),
+    ("Inv_Name", Cells::InBlock("Inv_Planned")),
+    ("Inv_Amount", Cells::InBlock("Inv_Planned")),
+    ("Inv_Rate", Cells::InBlock("Inv_Planned")),
+    ("Inv_Compounding", Cells::InBlock("Inv_Planned")),
+    ("Inv_Term", Cells::InBlock("Inv_Planned")),
+    ("Inv_AnnualInterest", Cells::InBlock("Inv_Planned")),
+    ("Inv_MaturityValue", Cells::InBlock("Inv_Planned")),
+    ("Inv_LastYearCash", Cells::InBlock("Inv_Planned")),
+    ("Inv_PurchaseYear", Cells::InBlock("Inv_Planned")),
+    ("Inv_DueYear", Cells::InBlock("Inv_Planned")),
+    ("Inv_PlannedFlows", Cells::All),
+    ("Inv_HeldTotals", Cells::All),
+    ("Inv_PlannedTotals", Cells::All),
+    ("Inv_Totals", Cells::All),
     ("PB_Year", Cells::All),
     ("PB_RFSOpening", Cells::All),
     ("PB_RFSCost", Cells::All),
@@ -84,6 +116,10 @@ const FORMULAS: &[(&str, Cells)] = &[
     ("PB_Balance", Cells::All),
     ("PB_Variance", Cells::All),
     ("PB_Inflator", Cells::All),
+    // The workbook's helper columns beside the vendor's data on the RFS tabs.
+    ("RFS_Info_Key", Cells::All),
+    ("RFS_Info_Check", Cells::All),
+    ("RFS_Fv_Key", Cells::All),
 ];
 
 /// Other names the workbook relies on.
@@ -101,7 +137,12 @@ const NAMES: &[&str] = &[
     "Adj_Reason",
     "Adj_YearChoices",
     "MTC_Years",
+    "MTC_HeldBoughtThisYear",
 ];
+
+/// The check rows: each cell of the named range (but the ▶ End column) must carry a conditional
+/// format whose formula reads the second name, the figure it is checked against (design 18.2).
+const ALARMS: &[(&str, &str)] = &[("MTC_PlannedMaturities", "Inv_PlannedTotals")];
 
 /// The Adjustments input columns and the validation each needs.
 const ADJ_VALIDATIONS: [(u32, DataValidationValues); 4] = [
@@ -190,6 +231,9 @@ pub fn check(path: &Path) -> Result<Vec<Problem>, String> {
         formulas(&mut cx, name, cells);
     }
     validations(&mut cx);
+    for &(name, against) in ALARMS {
+        alarms(&mut cx, name, against);
+    }
     for ws in wb.sheet_collection() {
         errors(&mut cx, ws);
     }
@@ -251,10 +295,27 @@ fn formulas(cx: &mut Context, name: &str, cells: Cells) {
     let Ok(ws) = cx.wb.sheet_by_name(&sheet) else {
         return;
     };
+    let block_rows = |block: &str| {
+        cx.names
+            .get(block)
+            .map(|(_, ((b1, _), (b2, _)))| (*b1, *b2))
+    };
     let (rows, cols) = match cells {
         Cells::All | Cells::InputRows(_) => (r1..=r2, c1..=c2),
         Cells::Items => (r1 + 1..=r2.saturating_sub(1), c1..=c2),
         Cells::Years => (r1..=r2, c1..=c2.saturating_sub(1)),
+        Cells::InsideBlock(block) => {
+            let Some((b1, b2)) = block_rows(block) else {
+                return;
+            };
+            (r1.max(b1 + 1)..=r2.min(b2.saturating_sub(1)), c1..=c2)
+        }
+        Cells::InBlock(block) => {
+            let Some((b1, b2)) = block_rows(block) else {
+                return;
+            };
+            (r1.max(b1)..=r2.min(b2), c1..=c2)
+        }
     };
     let input_col = match cells {
         Cells::InputRows(n) => cx.names.get(n).map(|(_, ((_, c), _))| *c),
@@ -331,6 +392,47 @@ fn validations(cx: &mut Context) {
     }
     for (r, c, m) in found {
         cx.add(&sheet, r, c, m);
+    }
+}
+
+fn alarms(cx: &mut Context, name: &str, against: &str) {
+    let Some((sheet, ((r1, c1), (r2, c2)))) = cx.names.get(name).cloned() else {
+        return;
+    };
+    let Ok(ws) = cx.wb.sheet_by_name(&sheet) else {
+        return;
+    };
+    let mut covered = BTreeSet::new();
+    for cf in ws.conditional_formatting_collection() {
+        let reads = cf.conditional_collection().iter().any(|rule| {
+            rule.formula()
+                .is_some_and(|f| f.address_str().contains(against))
+        });
+        if !reads {
+            continue;
+        }
+        for range in cf.sequence_of_references().range_collection() {
+            if let Some(((a, b), (c, d))) = parse_range(&range.range()) {
+                for r in a..=c {
+                    for col in b..=d {
+                        covered.insert((r, col));
+                    }
+                }
+            }
+        }
+    }
+    let mut found = Vec::new();
+    for r in r1..=r2 {
+        for c in c1..c2 {
+            if !covered.contains(&(r, c)) {
+                found.push((r, c));
+            }
+        }
+    }
+    let message =
+        format!("the cell has lost its alarm (the red format when it differs from {against})");
+    for (r, c) in found {
+        cx.add(&sheet, r, c, &message);
     }
 }
 

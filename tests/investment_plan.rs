@@ -178,8 +178,8 @@ fn tabs_and_order() {
     assert!(text.iter().any(|t| t == "2026"));
     assert!(
         text.iter().any(|t| t.contains(
-            "reasons for those changes are described in the Spatac workbooks for the current and \
-             previous years"
+            "where the Board has adjusted the timing or cost of a project. The reasons for those \
+             adjustments are described in the Spatac workbooks for the current and previous years"
         )),
         "{text:?}"
     );

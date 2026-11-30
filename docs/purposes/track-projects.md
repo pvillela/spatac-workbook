@@ -7,30 +7,31 @@ record it:
   estimates) and shows the RFS amounts for every year with the Board's adjustments applied.
 - **Adjustments** records each adjustment to the RFS, with its reason.
 
-## Expenditures tab, left to right
+## *Expenditures* tab, left to right
 
 | Columns | Content |
 |---|---|
 | A–F | The RFS item: row number; item number; building element; GL account; GL account name (folded); and a folded column named `Spatac row` that flags rows with an `S` to indicate rows that have no RFS amounts, such as a GL account split out of an RFS item or a project the RFS does not foresee. These columns are fixed: unprotect the tab to change them. |
 | G–I | Lookup keys (folded) and the [RFS check](analyse-rfs.md#the-rfs-check-column). |
-| J | **Adjustment label** (folded): the name the Adjustments tab knows the item by (see [Adjustment labels](#adjustment-labels)). |
+| J | **Adjustment label** (folded): the name the *Adjustments* tab knows the item by (see [Adjustment labels](#adjustment-labels)). |
 | L–P | **Current year.** Approved (approved by the Board the previous November; grey, fixed for the year), Actuals to date, Mid-year estimate, Late-year estimate, and the calculated **Current estimate**. |
 | Q | **Working notes**: the running log of updates and sources for the current year's numbers. |
 | S | **Next year**: the adjusted RFS amount for next year, from the block to its right. |
-| U onwards | The **adjusted RFS** block: one column per year of the RFS's 30-year span (2024–2053 for the 2024 study), the RFS amount with the Adjustments tab applied. Years before the current year are folded. |
+| T | Above the headings, in T1: the count of years whose RFS totals don't add up (see below). |
+| V onwards | The **adjusted RFS** block: one column per year of the RFS's 30-year span (for example, 2024–2053 for the 2024 study), the RFS amount with the *Adjustments* tab applied. Years before the current year are folded. |
 
-Columns K, R and T are narrow spacers. Working notes name the columns they refer to by their
+Columns K, R and U are narrow spacers. Working notes name the columns they refer to by their
 headings, in quotes, such as "Actuals to date", so they stay right when columns move.
 
 Above the headings:
 
 - Row 3 is the **RFS total (sum of items)** for each year: the amounts of every item on
-  RFS_fvalues added up, for next year and each year of the adjusted block. **Years where items
-  differ from RFS_fvalues totals**, to the left of the current year's total, counts the years
-  where that sum differs from the vendor's own annual total by more than 0.5; those years show
-  in red with bold white text. It should be 0.
-- Row 4 totals the columns other than N and O (for which totals are meaningless): Approved, Actuals to date, the
-  Current estimate, next year and the adjusted block.
+  *RFS_fvalues* added up, for next year (S3) and each year of the adjusted block. Where that sum
+  differs from the vendor's own annual total by more than 0.5, the year shows in red with bold
+  white text. T1, **No. of RFS years where totals don't add-up correctly** (labelled in U1),
+  counts those years. It should be 0, and turns red with bold white text when it is not.
+- Row 4 totals the columns other than N and O (for which totals are meaningless): Approved,
+  Actuals to date, the Current estimate, next year and the adjusted block.
 - Row 5 is the **variance vs RFS** of the Current estimate, next year and each adjusted year:
   the RFS total for the same year minus the column's own total. As on *Medium_Term_Cashflow*, a **negative
   variance is unfavourable**: more spending than the RFS, shown in red.
@@ -70,7 +71,7 @@ not used for the current year calculations in *Medium_Term_Cashflow* and *Projec
 
 An adjusted amount that differs from the RFS amount by more than 50 cents is shaded orange.
 
-## The Adjustments tab
+## The *Adjustments* tab
 
 Each row of *Adjustments* is one change to the RFS:
 
@@ -106,19 +107,20 @@ Other than "OK, it flags:
 - **More than the item holds in *year***: a move or removal larger than the item's RFS amount
   for Year from, after the rows above it.
 
-Cell A2 counts the flagged rows.
+Cell A2 sums the checks up: **Checks: OK** in green when no row is flagged, otherwise, in red,
+the number of rows that need attention.
 
 ### Blocks
 
-The tab has four blocks, one for each of the first four years of the RFS study ("Approved in
-2024" to "Approved in 2027" for the 2024 study). Each records the changes the Board approved
+The tab has four blocks, one for each of the first four years of the RFS study (for example,
+"Approved in 2024" to "Approved in 2027" for the 2024 study). Each records the changes the Board approved
 in that year. All four apply together.
 
 - At the [January rollover](../procedures/rollover.md), start using the next block.
 - With a [new RFS](../procedures/new-rfs.md), all four blocks are emptied, and the first block
   is used again.
 
-### Adding rows to an Adjustments block
+### Adding rows to an *Adjustments* block
 
 Each block has 10 rows. If a block fills up:
 
@@ -132,17 +134,18 @@ Each block has 10 rows. If a block fills up:
 
 ## Adjustment labels
 
-The label in Expenditures column J (folded; unfold it to see the labels) identifies an item on the Adjustments tab: the GL account,
+The label in *Expenditures* column J (folded; unfold it to see the labels) identifies an item on
+the *Adjustments* tab: the GL account,
 then the building element, or the GL account name when the row has no element. A Spatac row's
 label ends in "(Spatac)". Rows without a GL account, such as section headings, have no label;
 they show as blank lines in the dropdown, and the Check column rejects them.
 
-## Adding a row to Expenditures
+## Adding a row to *Expenditures*
 
 The item number, element, GL account and the other columns A–F are fixed, so adding or
 removing an item needs the tab unprotected.
 
-1. Unprotect Expenditures.
+1. Unprotect *Expenditures*.
 2. Insert a row anywhere between the header row and the grey **▼ End** row, for example just
    above ▼ End. The defined names grow to include it (see
    [Inserting rows](../reference/names.md#inserting-rows)). Never delete the header row or the
@@ -164,7 +167,7 @@ it to show, for example, only one GL account.
 **Sorting** needs the tab unprotected: Excel will not sort rows that contain protected cells
 on a protected tab.
 
-1. Unprotect Expenditures.
+1. Unprotect *Expenditures*.
 2. Use a heading's filter button, or Data › Sort, to sort by the column you want:
    - **GL account:** column D.
 3. To restore the original order, which is item order, sort by **Row #** (column A). Sorting

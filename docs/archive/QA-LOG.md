@@ -1053,3 +1053,41 @@ shows `@`, the user pasted B11: only `term,@ ROW(amounts)-first_row+1`. The term
 values unchanged, Excel check pending.
 
 **User:** "It's fine in Excel."
+
+## Session of 2026-11-30: totals and checks on the investment tabs, rollover without moving cells, documentation review
+
+On `docs/archive/defects-20261130.md`, through a grilling session. Questions are **K1–K19**
+(design 18).
+
+### Round 1 (K1–K17)
+
+**Claude** proposed, with a recommendation for each: build from the user's edits and protect
+both tabs again, allowing sorting (K1); use `Cfg_BaseYear` in the user's new formulas and name
+B12 (K2); remove Medium_Term_Cashflow A2's check (K3); held and planned totals on
+Schedule_of_Investments across N:X (K4); the Alarm on Medium_Term_Cashflow row 11 against the
+planned total (K5); the purchase procedure (K6); the payables range D6:G6 as written (K7);
+"Checks: OK" in Adjustments A2 (K8); a live README link (K9); release names with the version
+only (K10); versioned example names in the docs (K11); a cut-down Excel checklist (K12); the
+tab-name convention (K13); which years are examples (K14); the split of the funding chapters
+(K15); `=P7` in P8:P9 (K16); a Settings step in the new-RFS procedure (K17). **User:** all "ok";
+on K10, "what archives are you talking about?" (the two release downloads); on K13, "Do you
+agree with the bold exemption, including headings?"
+
+### Round 2 (K18, K19)
+
+**Claude:** agreed for bold, and proposed italics in headings, since a heading's weight is the
+page's style (K18). **User:** "ok". **User:** the summary left out the general defect "Review
+all documentation in light of the updated state of the Spatac workbook". **Claude** spelled out
+the review and proposed `doc_refs.py` (K19). **User:** "ok", then "yes" to proceed.
+
+### Implementation (2026-11-30, continued)
+
+**Claude** asked whether Medium_Term_Cashflow B12 should sum Schedule_of_Investments down to row
+47 so that held rows inserted above ▼ End count. **User:** "Extend to row 47". The Cover's long
+lines were wrapped across A:B (a layout fix to the tool's output). `THIRD-PARTY-NOTICES.md` is
+generated and gitignored, so the earlier version change had broken only local release builds,
+not a committed file.
+
+**Claude** asked whether to extend `spatac-check` to the investment rows and the RFS helper
+columns, and whether to drop "(s.3.2)" from the Cover. **User:** "yes and yes for the 2
+decisions" (design 18.9).

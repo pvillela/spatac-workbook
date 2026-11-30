@@ -87,6 +87,28 @@ measurements, and every input row gets an automatic height.
   Projected_Balances alarm formats from the saved file; and repeats one check for each defect
   of the earlier defect files that a build can bring back.
 
+## The 2026-11-30 update (design section 18)
+
+`update_20261130.py` starts from the user's edited copy of the previous build,
+`_nogit/Spatac-20261127c-edits.xlsx`, which already carries their edits to Medium_Term_Cashflow
+(rows 11 and 12, years from the base year) and Schedule_of_Investments (inputs A–F). It adds the
+block totals on Schedule_of_Investments and row 11's alarm, uses the base year's name in the
+user's formulas, removes Medium_Term_Cashflow A2, gives Adjustments A2 its "Checks: OK", makes
+Projected_Balances P8:P9 follow P7 and the README address a link, and protects both tabs again,
+Schedule_of_Investments with sorting allowed.
+
+```
+/opt/libreoffice26.2/program/python tools/migrate/update_20261130.py _nogit/Spatac-20261127c-edits.xlsx OUT.xlsx
+/opt/libreoffice26.2/program/python tools/migrate/verify_20261130.py _nogit/Spatac-20261127c.xlsx _nogit/Spatac-20261127c-edits.xlsx OUT.xlsx
+```
+
+- `update_20261130.py` writes OUT once and refuses an existing file.
+- `verify_20261130.py` checks that the user's edits touched only their two tabs and that the
+  update changed no value of the edits apart from its own cells; runs the layout check; checks
+  the block totals against the old total and Medium_Term_Cashflow rows 10 and 11 against them;
+  makes row 12 count a purchase in a row inserted above ▼ End; reads the README link and the
+  sorting permission from the saved file; and repeats the earlier regression checks.
+
 ## Checking the layout of any build
 
 Two tools check what a build looks like, not only what it computes (design 17.2). Run both on
@@ -106,3 +128,13 @@ every build, the Investment Plan included, before handing it over.
   tab. The RFS tabs get the protection and format checks only: their layout is the vendor's.
 - `render.py` prints the tabs, or ranges of them, to a PDF at a given zoom, with row and column
   headings, to look at before handing a build over.
+
+## Checking the documentation against a build
+
+```
+/opt/libreoffice26.2/program/python tools/migrate/doc_refs.py OUT.xlsx [docs]
+```
+
+`doc_refs.py` lists every cell, row and column the guide refers to, with the tab it belongs to
+and what the build shows there: the cell's text, the row's label or the column's heading. It
+decides nothing; read the pages against it after every build (design 18.8).

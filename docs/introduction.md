@@ -21,16 +21,30 @@ The workbook has five jobs, each with a chapter in this guide:
    the Board decide about each project.
 4. [The Investment Plan](purposes/investment-plan.md). It matches investment maturities and cash
    to the expenditures expected over the next five years.
-5. [Estimating future contribution increases](purposes/contribution-increases.md). It estimates
-   what increases the next RFS will need to keep the fund above its minimum, assuming no change in replacement costs.
+5. [Projecting future funding](purposes/future-funding.md). It projects the fund on Spatac's
+   revised expenditures and estimates what contribution increases the next RFS will need to keep
+   the fund above its minimum, assuming no change in replacement costs.
 
 The [procedures](procedures/rollover.md) cover what to do each January, when a new RFS arrives,
-and when the workbook is edited in more than one application. Two command-line tools, described
-under [Command-line tools](tools/install.md), compare two versions of the workbook and extract
-the Investment Plan as a workbook for the Board and the broker.
+and when the workbook is edited in more than one application. Three command-line tools,
+described under [Command-line tools](tools/install.md), compare two versions of a workbook,
+extract the Investment Plan as a workbook for the Board and the broker, and check the
+workbook's integrity.
 
 Who reads what:
 
 - **Board and SPATAC members** need [The workbook at a glance](workbook.md) and the five
   purpose chapters listed above.
 - **Whoever maintains the workbook** also needs the procedures and the tools.
+
+## Conventions
+
+- **Tab names are in italics**, such as *Expenditures*, except where they are in bold or are a
+  link.
+- **Every cell reference names its tab**, such as *Expenditures* T1, unless the sentence or
+  table is already about that tab.
+- **Excel comes first.** Menu paths are given for Excel, then for LibreOffice Calc where they
+  differ.
+
+To keep a copy of the whole guide, use the printer icon at the top right of any page: it prints
+every chapter, and the browser's print dialog can save it as a PDF.

@@ -15,12 +15,31 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The workbook's **Adjustments** tab (design 14): the Board's changes to the RFS, each a move
   between years, an addition or a removal, with its reason, in four blocks by approval year.
   Amounts move at the RFS's own short-term and long-term inflation rates.
+- Schedule_of_Investments totals for the held and the planned investments (rows 48 and 80);
+  Medium_Term_Cashflow row 11 turns red where it differs from the planned total, and
+  `spatac-check` checks that alarm (design 18).
+- `spatac-check` also checks the formulas of every held and planned investment row on
+  Schedule_of_Investments and of the RFS tabs' helper columns.
+- `tools/migrate/doc_refs.py` lists every workbook reference in the documentation with what a
+  build shows there.
 - CI checks every dependency against the RustSec advisories (`cargo deny check advisories`).
   `deny.toml` records the advisories that cannot reach the tools and why: eight against zip 8.6.0
   (fixed in zip 9, which waits on umya-spreadsheet 4.0) and chrono's unmaintained notice.
 
 ### Changed
 
+- The workbook, 2026-11-30 (design 18), from the user's edits: Medium_Term_Cashflow row 12
+  deducts the held investments bought in the current year, its years follow the base year, and
+  A2's year check is gone; Schedule_of_Investments' inputs are A–F; Adjustments A2 shows
+  "Checks: OK"; Projected_Balances P8:P9 follow P7; README links to the guide. The January
+  rollover moves nothing: figures are copied one column left and the held investments sorted.
+- Release downloads are named with the version only, without the commit hash.
+- The Investment Plan's Cover: new wording on the changes from the RFS, no policy section
+  number, and its long lines wrap within the printed width.
+- The guide: tab names in italics, Excel first, years marked as examples; "Estimating future
+  contribution increases" became "Projecting future funding", taking over the what-if from
+  "Validating the RFS funding proposal"; the Excel checklist is cut down to what only Excel can
+  show.
 - `xlsx-diff` reports changed cell formats, column widths and row heights by default;
   `--no-formats` leaves them out (`--formats` is still accepted).
 - The workbook, 2026-11-27 (design 17): the RFS tabs are protected and `spatac-check` requires

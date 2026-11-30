@@ -10,7 +10,7 @@
 - [Validating the RFS funding proposal](purposes/validate-funding.md)
 - [Tracking project timing and cost](purposes/track-projects.md)
 - [The Investment Plan](purposes/investment-plan.md)
-- [Estimating future contribution increases](purposes/contribution-increases.md)
+- [Projecting future funding](purposes/future-funding.md)
 
 # Procedures
 

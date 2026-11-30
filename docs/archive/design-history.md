@@ -1631,3 +1631,116 @@ them before it is handed over:
   a LET name may hold a range or a single value, never a computed array; the term is computed
   inside `SUMPRODUCT` (`Spatac-20261127c.xlsx`). Values unchanged in Calc; a simulated rollover
   gives 2028 = 329,600 (the 2027 1-year investment).
+
+## 18. Revisions of 2026-11-30
+
+Decisions from the session of 2026-11-30, on `docs/archive/defects-20261130.md`. Question
+numbers are prefixed **K** (K1–K19, the grilling's Q1–Q19). Where this section conflicts with
+sections 1–17, this section wins.
+
+### 18.1 Baseline and build (K1)
+
+- The baseline is the user's `_nogit/Spatac-20261127c-edits.xlsx`. On Medium_Term_Cashflow they
+  replaced row 11 by two rows: 11, "Planned new investments maturing (from the grid below)",
+  and 12, "Held investments bought in current year (from Schedule_of_Investments)", which
+  deducts the book value of the held investments bought in the base year; the grid moved to
+  rows 15–19. Row 3 (B3:G3) is calculated from the base year instead of typed. On
+  Schedule_of_Investments they swapped Compounding and Term (F and G), so the inputs A–F are
+  contiguous, and typed in the 2-year investment actually bought in 2026 (row 32), taking its
+  66,000 off the 2-year grid cell (Medium_Term_Cashflow B16). Both tabs were left unprotected.
+- `tools/migrate/update_20261130.py` edits a copy of the baseline, as before;
+  `verify_20261130.py` checks that the user's edits touched only those two tabs, and that the
+  update changed no value of the baseline but the cells this section changes.
+- Both tabs are protected again. Schedule_of_Investments allows sorting
+  (`sheetProtection sort="false"` in the saved file, added after the save): the rollover sorts
+  the Held block's inputs on the protected tab (18.6).
+
+### 18.2 Block totals and the row 11 check (K4, K5)
+
+- Schedule_of_Investments has a **Total of held investments** row (48, inserted below ▼ End)
+  and a **Total of planned investments** row (80, the empty row above the total), across the
+  cash-flow years N:X, named `Inv_HeldTotals` and `Inv_PlannedTotals`. Total cash flows (81,
+  `Inv_Totals`) adds the two instead of summing N6:N78, which would now count the held total
+  twice. Values unchanged.
+- Medium_Term_Cashflow B11:G11 carry the Alarm format (the `AlarmNumber` style, 17.4) when a
+  year differs from `Inv_PlannedTotals` by more than 0.5:
+  `ABS(B11-INDEX(Inv_PlannedTotals;1;MATCH(B$3;Inv_Years;0)))>0.5`. Row 11 and the planned rows
+  compute the same maturities independently, from the grid; today they agree in every year.
+- `spatac-check` requires the three total rows' formulas and `MTC_HeldBoughtThisYear`, and has
+  a new kind of check, **alarms**: every year cell of `MTC_PlannedMaturities` must be covered by
+  a conditional format whose formula reads `Inv_PlannedTotals`.
+
+### 18.3 The user's formulas (K2, K3, and a question during the build)
+
+- Row 3 and B12 refer to `Cfg_BaseYear` instead of `Settings!$B$4`. Row 3 keeps the user's
+  COLUMN() form. B12 is named `MTC_HeldBoughtThisYear` (B12:H12; only B12 holds a formula).
+- B12 summed Schedule_of_Investments rows 6–46; a held row inserted above ▼ End (row 47), as
+  the tab says to, fell outside. It now sums rows 6–47, like `Inv_HeldFlows` (the user,
+  asked during the build). Values unchanged.
+- Medium_Term_Cashflow A2's check (first year = base year, years consecutive) can no longer
+  fire, so it is removed.
+
+### 18.4 Small changes (K8, K9, Cover)
+
+- Adjustments A2 shows "Checks: OK" in green when no row is flagged, so the cell is never an
+  empty-looking one that could be deleted by mistake; the problem count stays dark red through
+  a conditional format (a new `CheckProblem` style).
+- README A4 is a live hyperlink to the documentation site (it was plain text).
+- The Investment Plan's Cover line 16 reads "The expenditures in this plan differ from the
+  Reserve Fund Study where the Board has adjusted the timing or cost of a project. The reasons
+  for those adjustments are described in the Spatac workbooks for the current and previous
+  years." Lines 2 and 16 now span A:B, wrap, and have fixed heights (a merged cell never
+  grows in Excel), so they print in full (17.9's second note).
+
+### 18.5 Projected_Balances P8:P9 (K16)
+
+P8 and P9 hold `=P7`, unlocked, so the three catch-up years rise equally unless typed over and
+Goal Seek on P7 needs one run. The user had asked why the guide said to copy P7 and repeat.
+Values unchanged (all three were 2%).
+
+### 18.6 The January rollover without moving cells (K7)
+
+- Medium_Term_Cashflow's years now follow the base year, so the rollover no longer deletes
+  column B and inserts a column before ▶ End. The typed figures move one column left by copy
+  and paste: D6:G6 to C6, C15:G18 to B15, C23:G24 to B23, each range's G cells then cleared;
+  B5 and B6 are typed from the statements. Nothing is moved, so no formula is rewritten, and
+  every cell involved is an input, so the tab stays protected.
+- Schedule_of_Investments: the matured investments' inputs (A–F) are cleared and A7 down to the
+  last investment row is sorted by Due or Purchased date (then by Name), which closes the
+  gaps; the calculated columns follow each row by themselves. The tab stays protected.
+- Only Expenditures is unprotected for the rollover (pasting into Approved, grouping).
+
+### 18.7 Release names (K10, K11)
+
+- Release downloads carry the version alone: `xlsx-diff-v1_0_0_rc1`,
+  `spatac-workbook-x86_64-pc-windows-msvc-v1_0_0_rc1.zip`. The commit hash is dropped; the tag
+  names one commit. A change from ev-cost-recovery.
+- The guide's commands use a versioned name as an example (`xlsx-diff-v1_0_0`), and
+  `docs/tools/install.md` explains the names once.
+
+### 18.8 The documentation (K12–K15, K17–K19)
+
+- Conventions, stated in the introduction: tab names in italics except in bold or a link,
+  headings included; every cell reference names its tab; Excel first. Years that roll forward
+  are marked as examples.
+- `contribution-increases.md` became `future-funding.md`, "Projecting future funding", with the
+  what-if parts of `validate-funding.md`, which keeps the RFS block.
+- The Excel checklist keeps only what needs Excel: opening, display, behaviour, and the values
+  through one `xlsx-diff --values` of an Excel-saved copy against the LibreOffice one.
+- The new-RFS procedure has a Settings step listing B4–B10.
+- `tools/migrate/doc_refs.py` lists every cell, row and column reference in the docs with what
+  a build shows there; it runs on every build, and the pages are read against it (the user:
+  several of the defects were ones Claude should have caught after its own changes).
+
+### 18.9 `spatac-check` coverage, and the Cover's policy reference
+
+- `spatac-check` also requires the formulas of *Schedule_of_Investments*' investment rows and of
+  the RFS tabs' helper columns (the user). A column name such as `Inv_Term` spans both
+  investment blocks, so it is checked block by block: inside the `Inv_Held` frame (rows between
+  the Held label and ▼ End, where G–L and N–X are formulas in every row, empty or not), and
+  over every row of `Inv_Planned` (A and D–L, N–X; B and C stay empty, M holds the Grid #
+  constants). `RFS_Info_Key`, `RFS_Info_Check` and `RFS_Fv_Key` are formulas in all 400 rows.
+  A copy of the build with five formulas cleared (held I33 and R7, planned D60, *RFS_info*
+  K200, *RFS_fvalues* BC20) reports exactly those five.
+- The Cover's line 2 no longer cites the policy's section ("(s.3.2)"), as the user's edits to
+  the guide had removed such references.

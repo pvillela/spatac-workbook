@@ -4,8 +4,11 @@
 any `.xlsx` workbook, not only the Spatac one.
 
 ```
-xlsx-diff OLD.xlsx NEW.xlsx [-o REPORT.md] [--values] [--no-formats]
+xlsx-diff-v1_0_0 OLD.xlsx NEW.xlsx [-o REPORT.md] [--values] [--no-formats]
 ```
+
+The name carries the tool's version (here `v1_0_0`, as an example): see
+[Installing the tools](install.md).
 
 Without `-o`, the report goes to the terminal. Markdown reads well as plain text and renders as
 a formatted page in Notepad, VS Code, on GitHub, or in any Markdown viewer.
@@ -44,8 +47,14 @@ old formulas accordingly. A formula that merely moved, or whose references only 
 ## Options
 
 - `--values`: also list cells whose formula is unchanged but whose result changed, in a
-  separate, folded section. Without it, one changed input that ripples through a hundred
-  totals is reported once, as the input.
+  separate section. Without it, one changed input that ripples through a hundred totals is
+  reported once, as the input.
+
+  Markdown itself has no folded sections. The report wraps each list of cells in an HTML
+  `<details>` block, which Markdown allows: GitHub, VS Code's preview and most Markdown viewers
+  show it with a one-line summary that folds and unfolds the list when clicked. The cell changes
+  start unfolded; this list starts folded. As plain text, a block reads as its summary line
+  followed by the list.
 - `--no-formats`: leave out changed cell formats, column widths and row heights, for a
   report about content only.
 - `-o FILE`: write the report to `FILE`.
