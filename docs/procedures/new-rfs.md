@@ -1,7 +1,7 @@
 # A new Reserve Fund Study
 
 A new RFS or RFS update arrives every three years. The vendor provides a spreadsheet without
-formulas, as well as the report. The spreadsheet replaces the contents of the three RFS tabs.
+formulas, as well as a report. The spreadsheet replaces the contents of the three RFS tabs.
 
 ## 1. Check the layout
 
@@ -27,29 +27,29 @@ before pasting. The [reference](../reference/names.md) lists every `RFS_` name.
    - RFS_cashflow: A:K.
 
    Leave the helper columns to the right (RFS_info J:K, RFS_fvalues BC) alone.
-4. Paste the vendor's corresponding tab at A1, as values. Pasting values keeps the tab's
+4. For each of the vendor's tabs, copy the range containing the data and use *paste special values* at A1 of the corresponding Spatac workbook tab. Pasting values keeps the tab's
    formats: the descriptions wrap and the rows fit them by themselves. Protect the three tabs
    again.
 5. **Empty the Adjustments tab.** The adjustments changed the old study; the new one starts
    clean. Unprotect Adjustments and clear the yellow cells (columns A–E) of all four blocks.
    Leave the green columns F–H: their formulas stay. The block titles follow the new study year
-   by themselves, and changes the Board approves from now on go in the first block.
+   by themselves.
 
 ## 3. Reconcile the item list
 
 The new study should keep the current item numbers and GL accounts, but a few may change. Two
 check columns show where:
 
-- **Expenditures column I** flags rows without S whose item and GL account are no longer in
+- **Expenditures tab column I** flags rows without S whose item and GL account are no longer in
   RFS_info ("Not in RFS"), or whose item and description are not in RFS_fvalues ("No RFS
   amounts"), and rows with S that the study now covers ("In RFS: clear S"). See
   [The RFS check column](../purposes/analyse-rfs.md#the-rfs-check-column).
-- **RFS_info column K** flags RFS items with no row on Expenditures.
+- **RFS_info tab column K** flags RFS items with no row on Expenditures.
 
-For each flag:
+For each flag, update the *Expenditures* tab as follows:
 
 - **An item was renumbered or redescribed:** update the item number, description or GL account
-  on Expenditures to match the study.
+  on *Expenditures* to match the study.
 - **An item is new:** add a row for it; see
   [Adding a row](../purposes/track-projects.md#adding-a-row-to-expenditures).
 - **An item was dropped:** if Spatac still expects to spend on it, mark the row **S** in column
@@ -57,10 +57,10 @@ For each flag:
 - **A Spatac row is now in the study** ("In RFS: clear S"): clear the **S** in column F. If the
   row now duplicates an RFS item's own row, merge the two instead.
 
-Column F is protected: unprotect Expenditures to change it, and protect it again afterwards.
+Column F is protected: unprotect *Expenditures* to change it, and protect it again afterwards.
 
 When both columns are clear, every RFS item has its row and every row finds its amounts. Then
-check, on Expenditures, that **No. of RFS years where totals don't add-up correctly** (T1)
+check, on *Expenditures*, that **No. of RFS years where totals don't add-up correctly** (T1)
 shows 0 (the vendor's annual totals add up), and that row 3 (the RFS totals) equals row 4 (the items added
 up) in the adjusted block. (With the Adjustments tab emptied in section 2, the two rows agree in every
 year.)
@@ -78,7 +78,5 @@ year.)
   "Inflation 0-3" for 3); and the **years of short-term interest** (RFS_cashflow F7, for
   example "Short Term (3 yr.) Interest").
 - **Expenditures:** review the current year's estimates against the new study.
-- **Adjustments:** record in the first block any change from the new study that the Board
-  approves; see [The Adjustments tab](../purposes/track-projects.md#the-adjustments-tab).
 
 Compare the files before and after with `xlsx-diff` and read the report.
