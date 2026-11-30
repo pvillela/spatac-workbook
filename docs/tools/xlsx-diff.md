@@ -8,7 +8,7 @@ xlsx-diff OLD.xlsx NEW.xlsx [-o REPORT.md] [--values] [--no-formats]
 ```
 
 Without `-o`, the report goes to the terminal. Markdown reads well as plain text and renders as
-a formatted page in VS Code, on GitHub, or in any Markdown viewer.
+a formatted page in Notepad, VS Code, on GitHub, or in any Markdown viewer.
 
 ## What it reports
 
@@ -47,7 +47,7 @@ old formulas accordingly. A formula that merely moved, or whose references only 
   separate, folded section. Without it, one changed input that ripples through a hundred
   totals is reported once, as the input.
 - `--no-formats`: leave out changed cell formats, column widths and row heights, for a
-  report about content only. (`--formats`, which they once needed, is still accepted.)
+  report about content only.
 - `-o FILE`: write the report to `FILE`.
 
 ## Reading a report

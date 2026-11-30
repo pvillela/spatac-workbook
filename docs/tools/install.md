@@ -20,7 +20,7 @@ Each release on the project's
   `tar -xzf …`. It runs on Ubuntu 26.04 and later.
 
 Each download holds the three tools, the licences and the third-party notices. The file names carry
-the version and the commit they were built from.
+the release version.
 
 To run a tool from any folder, add its folder to your `PATH`, or rename the files to
 `xlsx-diff`, `spatac-investment-plan` and `spatac-check` (`.exe` on Windows) and put them in a folder already

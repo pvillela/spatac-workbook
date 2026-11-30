@@ -18,27 +18,24 @@ can be used to edit it. A few rules keep it working in both.
 
 ## When two people edit
 
-The workbook is not merged automatically. When someone (Bruce, say) edits a copy while you edit
+The workbook is not merged automatically. When someone edits a copy while you edit
 the master:
 
-1. Ask for the file they started from as well as their edited copy.
-2. Compare the two:
+1. Ensure you have the file they started from as well as their edited copy.
+2. Compare the two, e.g.:
 
    ```
-   xlsx-diff Spatac-20261121.xlsx Spatac-20261121-Bruce.xlsx -o bruce.md
+   xlsx-diff Spatac-20261121.xlsx Spatac-20261121-AP.xlsx -o diff-20261121-AP.md
    ```
 
-   The report lists every cell they changed, with the old and new formula or value, and every
+   The output report lists every cell they changed, with the old and new formula or value, and every
    comment they added.
 3. Make the same changes in your master, by hand.
 4. Compare your master before and after, to check you got them all.
 
-Where possible, avoid parallel edits: pass the master back and forth, so that only one person
-holds it at a time.
-
 ## After saving in a different application
 
-Each application rewrites parts of the file it does not need to: styles, number formats and
-column widths. Run `xlsx-diff --no-formats` between the version before and after the save:
-leaving out formats, the report shows only real changes. If it lists formula or value changes nobody
+Both Excel and LibreOffice Calc rewrite parts of the file it does not need to: styles, number formats and
+column widths. Run `xlsx-diff` and/or `xlsx-diff --no-formats` to compare the file before and after changes.
+Leaving out formats, the report shows only changes in data and structure. If it lists formula or value changes nobody
 made, investigate before carrying on.
