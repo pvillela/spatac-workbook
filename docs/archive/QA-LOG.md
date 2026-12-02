@@ -1091,3 +1091,30 @@ not a committed file.
 **Claude** asked whether to extend `spatac-check` to the investment rows and the RFS helper
 columns, and whether to drop "(s.3.2)" from the Cover. **User:** "yes and yes for the 2
 decisions" (design 18.9).
+
+## Session of 2026-12-02: a blank row on Schedule_of_Investments, every alarm checked, the analysis chapter, Rust module layout
+
+On `docs/archive/defects-20261202.md`, without a grilling session (design 19).
+
+### Before starting
+
+**Claude** asked whether to commit the defects file and the user's nine edited doc pages before
+changing them, going by the git status at the session's start. **User:** "where are you seeing
+uncommitted files?" **Claude:** the status was a stale snapshot; the user had committed
+everything in 2988db4 and the tree was clean, so there was nothing to commit. **User:** "yes"
+(proceed).
+
+### Implementation (2026-12-02)
+
+No further questions. Decisions taken without asking, reported in the summary:
+
+- The blank row 49 takes row 2's plain look; the planned block, its total and the total cash
+  flows move down one row (19.1).
+- On "what about cells elsewhere that lose a similar alarm format?": `spatac-check` checks all
+  ten alarm formats, the orange shading on *Expenditures* included. Five alarm cells had no
+  name, so the build adds names for them (names only; no formula or value changes) (19.3).
+- The draft use case is described as pasting each draft into a new copy of the workbook by the
+  new-RFS steps, with *Adjustments* empty (19.2).
+- Rust: `mod.rs`/`lib.rs` keep module docs, declarations and `pub use` only; new files are named
+  for their content (`checks.rs`, `rules.rs`, `problem.rs`, `extract.rs`, `cover.rs`,
+  `command_line.rs`, `files.rs`) to avoid clippy's `module_inception` (19.4).
