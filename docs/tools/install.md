@@ -31,7 +31,7 @@ name of your copy.
 To run a tool from any folder, add its folder to your `PATH`. Otherwise, give the full path
 each time.
 
-## Building from source
+## Building from source (for maintainers)
 
 With Rust installed:
 

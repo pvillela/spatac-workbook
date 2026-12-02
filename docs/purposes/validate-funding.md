@@ -10,7 +10,7 @@ and whether the vendor's arithmetic holds.
 
 *Projected_Balances* has one row per year of the study: for example, 2024 to 2073 for the 2024
 study. Years past the study's 30-year horizon (rows 44–63) are shaded light grey. It holds two
-projections side by side:
+projection blocks side by side:
 
 - **Columns B–M, the RFS:** the vendor's projection, recomputed in the workbook. Its expected
   costs add up the items of *RFS_fvalues* for each year. The other inputs are read from
@@ -18,7 +18,7 @@ projections side by side:
   balance (C11) and its present contribution (C12). Contributions, interest and balances are
   worked out here. The block exists to check the vendor's arithmetic (see below); nothing else
   in the workbook reads it. This chapter is about it.
-- **Columns O–Z, the what-if:** Spatac's projection, on its revised expenditures and the
+- **Columns O–Z, the what-if:** Spatac's projection, based on revised expenditures and the
   contribution increases you choose. It is described in
   [Projecting future funding](future-funding.md).
 

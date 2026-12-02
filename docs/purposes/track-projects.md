@@ -20,12 +20,11 @@ record it:
 | T | Above the headings, in T1: the count of years whose RFS totals don't add up (see below). |
 | V onwards | The **adjusted RFS** block: one column per year of the RFS's 30-year span (for example, 2024–2053 for the 2024 study), the RFS amount with the *Adjustments* tab applied. Years before the current year are folded. |
 
-Columns K, R and U are narrow spacers. Working notes name the columns they refer to by their
-headings, in quotes, such as "Actuals to date", so they stay right when columns move.
+Columns K and R are empty narrow spacers. Column U contains labels that remain visible when columns V, W, and X are collapsed.
 
 Above the headings:
 
-- Row 3 is the **RFS total (sum of items)** for each year: the amounts of every item on
+- Row 3, for columns S and V-AY, is the **RFS total (sum of items)** for each year: the amounts of every item on
   *RFS_fvalues* added up, for next year (S3) and each year of the adjusted block. Where that sum
   differs from the vendor's own annual total by more than 0.5, the year shows in red with bold
   white text. T1, **No. of RFS years where totals don't add-up correctly** (labelled in U1),
@@ -35,7 +34,7 @@ Above the headings:
 - Row 5 is the **variance vs RFS** of the Current estimate, next year and each adjusted year:
   the RFS total for the same year minus the column's own total. As on *Medium_Term_Cashflow*, a **negative
   variance is unfavourable**: more spending than the RFS, shown in red.
-- Row 6 records where each current-year column's figures came from, such as "to Oct 26".
+- Row 6, for columns M-O, records where each current-year column's figures came from, such as "to Oct 26".
   Update it when you update a column. Over the adjusted block, row 6 holds the years the
   formulas read: green and invisible. Never change it; the headings in row 7 show the years.
 
@@ -107,7 +106,7 @@ Other than "OK, it flags:
 - **More than the item holds in *year***: a move or removal larger than the item's RFS amount
   for Year from, after the rows above it.
 
-Cell A2 sums the checks up: **Checks: OK** in green when no row is flagged, otherwise, in red,
+Cell A2 sums the checks up: **Checks: OK** in green font when no row is flagged, otherwise, in red,
 the number of rows that need attention.
 
 ### Blocks

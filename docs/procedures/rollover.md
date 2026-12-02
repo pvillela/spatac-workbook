@@ -16,8 +16,8 @@ recorded on the *Adjustments* tab.
 
 ## 1. *Expenditures* tab
 
-1. **Approved for the new year.** Copy the **next year** column (S, from row 8 down to the row
-   above ▼ End) and paste **values only** into **Approved** (column L).
+1. **Approved for the new year.** Copy the next year's adjusted values (column S, from row 8 down to the row
+   above ▼ End) and paste **values only** into **Approved** cell L8.
 
    - Excel: Paste Special › Values.
    - LibreOffice: Paste Special › Values Only.
@@ -27,7 +27,7 @@ recorded on the *Adjustments* tab.
 2. **Clear** the old year's inputs: Actuals to date (M), Mid-year estimate (N) and Late-year
    estimate (O).
 3. **Working notes** (Q): clear or shorten the notes that were about the year just ended.
-4. Update the "as of" notes in row 6.
+4. Clear or update the "as of" notes in row 6.
 
 ## 2. *Adjustments* tab
 
@@ -54,8 +54,8 @@ Protect *Expenditures* again.
 ## 5. *Medium_Term_Cashflow* tab
 
 The year headings (row 3) have already moved with the base year, but the figures typed under
-them have not: column B, now headed with the new year, still holds the year just ended. Move
-the typed figures one column to the left. **Copy and paste; never cut, drag or delete cells,
+them have not: column B, now headed with the new year, still holds the year just ended. Transfer
+the typed figures one column to the left by copying and pasting. **Copy and paste; never cut, drag or delete-shift cells,
 and never delete or insert columns**: moving cells rewrites the formulas that point at them.
 
 1. **Check the old year's planned investments.** Each investment bought in the year just ended
@@ -63,16 +63,17 @@ and never delete or insert columns**: moving cells rewrites the formulas that po
    bought (see [Updating the plan](../purposes/investment-plan.md#updating-the-plan)). Anything
    still in *Medium_Term_Cashflow* column B, rows 15–18, was planned but never bought, and is dropped in the next
    step.
-2. **Move the typed figures one column to the left**, range by range: copy the range, paste it
+2. **Transfer the typed figures one column to the left**, range by range: **copy** the range, paste it
    one column to its left, then clear the cells in the range's last column (G).
    - **D6:G6** (payables), pasted at C6;
    - **C15:G18** (the 1- to 4-year investments), pasted at B15;
    - **C23:G24** (the carry-over and the adjustment), pasted at B23.
-3. Type the new year's **opening cash balance** (B5) and **payables** (B6) from the prior year's
-   closing financial statements.
-4. Update the date in the title (A1).
-5. In the unlikely event that a copied range held a formula, check that it still refers to the
+3. In the unlikely event that a copied range held a formula, check that it still refers to the
    right cells, and correct it if not.
+4. Type the new year's **opening cash balance** (B5) and **payables** (B6) from the prior year's
+   closing financial statements.
+5. Update the planned new investments grid values to reflect the updated opening cash balance.
+6. Update the date in the title (A1).
 
 ## 6. *Schedule_of_Investments* tab
 

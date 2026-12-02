@@ -67,7 +67,7 @@ When both columns are clear, every RFS item has its row and every row finds its 
 check, on *Expenditures*, that **No. of RFS years where totals don't add-up correctly** (T1)
 shows 0 (the vendor's annual totals add up), and that row 5 (the RFS totals minus the items
 added up) is 0 in every year of the adjusted block. With the *Adjustments* tab emptied in
-section 2, a non-zero year means some RFS spending still reaches no row.
+section 2, a non-zero year means some RFS spending still reaches no row in the *Expenditures* tab.
 
 ## 4. Update *Settings*
 
@@ -81,7 +81,7 @@ Review every input on *Settings*:
 | B7 | Interest rate assumed for planned new investments | Review it against current rates; the study does not set it. |
 | B8 | Years of short-term inflation | Must match the new study's: *RFS_fvalues* labels them, for example "Inflation 0-3" for 3. |
 | B9 | Years of short-term interest | Must match the new study's: *RFS_cashflow* F7, for example "Short Term (3 yr.) Interest" for 3. |
-| B10 | Years between RFS updates | Change it if the new study, or the Board, sets a different interval. |
+| B10 | Years between RFS updates | Change it if the Board sets a different interval. |
 
 ## 5. Review what follows from the study
 

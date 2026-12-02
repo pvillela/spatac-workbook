@@ -44,7 +44,7 @@ recalculate it.
   tab.
 - **Validations.** An *Adjustments* input row whose Item, Year from or Year to has lost its
   dropdown, or whose Amount has lost its rule. *Adjustments* is the only tab with validations.
-- **Alarms.** A cell of *Medium_Term_Cashflow* row 11 that has lost the red format it takes when
+- **Alarms.** A cell of *Medium_Term_Cashflow* row 11 that has lost the red background format it takes when
   it disagrees with the planned investments' total on *Schedule_of_Investments*.
 - **Protection.** A tab left unprotected (all ten are protected), a formula cell that is
   unlocked, or an *Adjustments* input cell that is locked.

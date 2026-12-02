@@ -21,7 +21,7 @@ The workbook has five jobs, each with a chapter in this guide:
    the Board decide about each project.
 4. [The Investment Plan](purposes/investment-plan.md). It matches investment maturities and cash
    to the expenditures expected over the next five years.
-5. [Projecting future funding](purposes/future-funding.md). It projects the fund on Spatac's
+5. [Projecting future funding](purposes/future-funding.md). It projects the fund based on Spatac's
    revised expenditures and estimates what contribution increases the next RFS will need to keep
    the fund above its minimum, assuming no change in replacement costs.
 

@@ -31,7 +31,9 @@ item on *RFS_fvalues* added up. It is checked against the vendor's own annual to
 and **No. of RFS years where totals don't add-up correctly** (T1, above the block) counts those
 years. It should be 0; anything else means the vendor's totals do not add up.
 
-Row 4 adds up the adjusted expenditure items by year. Row 5 is the RFS total minus the items'
+Row 4 adds up the adjusted expenditure items by year.
+
+Row 5 is the RFS total minus the items'
 total. In a year the *Adjustments* tab does not touch, every item shows its RFS amount, so the
 two totals are equal and row 5 is zero. In a year with adjustments, row 5 is their net effect,
 negative (in red) when they add spending. A non-zero amount in a year without adjustments means

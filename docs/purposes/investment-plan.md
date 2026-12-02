@@ -85,12 +85,10 @@ white text).
   horizon: see its total rows.
 - **Terms:** no term (*Schedule_of_Investments* column G) should exceed five years without a
   recorded reason.
-- **Consistency:** no cell of *Medium_Term_Cashflow* row 11 is red.
+- **Consistency:** no cell of *Medium_Term_Cashflow* is anomalous (red background and bold white text).
 - **Changes:** every change from the RFS has a reason (see below).
 
 ## Updating the plan
-
-The policy names three occasions for a revision.
 
 **After a new RFS and funding plan is adopted.** Follow
 [A new Reserve Fund Study](../procedures/new-rfs.md), then review the planned investments.
@@ -118,13 +116,15 @@ If the Held block has no empty row left, unprotect *Schedule_of_Investments*, in
 above its grey ▼ End row, copy the formulas in G–X from the row above, and protect the tab
 again. [`spatac-check`](../tools/check.md) reports any formula the new row is missing.
 
-**In mid to late January,** with the prior year's closing figures and the Board's November
+**After the Board's November decisions for the new year**, update the *Medium_Term_Cashflow* planned new investments to reflect those decisions.
+
+**In mid to late January**, with the prior year's closing figures and the Board's November
 decisions for the new year. Follow [January rollover](../procedures/rollover.md).
 
 ## The extracted plan
 
 `spatac-investment-plan` writes the Investment Plan as a workbook of its own. It is what goes to
-the Board, the Treasurer and the broker, and it is kept with the approving minutes. It contains:
+the Board and the broker, and it is kept with the approving minutes. It contains:
 
 - a **cover** with the source file, the date and lines for the approving meeting;
 - **Medium_Term_Cashflow**, without rows 34–36;
