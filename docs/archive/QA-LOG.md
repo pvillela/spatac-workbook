@@ -1118,3 +1118,15 @@ No further questions. Decisions taken without asking, reported in the summary:
 - Rust: `mod.rs`/`lib.rs` keep module docs, declarations and `pub use` only; new files are named
   for their content (`checks.rs`, `rules.rs`, `problem.rs`, `extract.rs`, `cover.rs`,
   `command_line.rs`, `files.rs`) to avoid clippy's `module_inception` (19.4).
+
+### The $750 investment (2026-12-02, continued)
+
+**User:** "How did a $750 new investment creep into Spatac-20261130.xlsx? Why did you leave it
+without discussing with me when you know we don't want to have new investments less than
+$1000?" **Claude:** it came from the 2026-11-27 edits (the 2-year purchase moved to a held row
+at 3.55% pays about 750 more in 2028 than the planned one at 3.00%, so the plug of 311 no longer
+zeroed D19); both builds since checked only that values were unchanged, never the $1,000 rule.
+Claude proposed D24 = 1,061.21 and a check for investments under $1,000. **User:** "None of
+your options. I have created an updated version Spatac-20261202a.xlsx": *Medium_Term_Cashflow*
+C15 320,000 → 319,000 and D24 311 → 31, leaving D19 at 0.21. `spatac-check` finds no problems
+in it.
