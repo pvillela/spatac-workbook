@@ -3,7 +3,8 @@
 use spatac_workbook::check::check;
 use umya_spreadsheet::Workbook;
 use umya_spreadsheet::structs::{
-    ConditionalFormatValues, ConditionalFormatting, ConditionalFormattingRule, DefinedName, Formula,
+    ConditionalFormatValues, ConditionalFormatting, ConditionalFormattingOperatorValues,
+    ConditionalFormattingRule, DefinedName, Formula,
 };
 
 fn name(wb: &mut Workbook, n: &str, address: &str) {
@@ -27,11 +28,29 @@ fn alarm(sqref: &str, formula: &str) -> ConditionalFormatting {
     cf
 }
 
+/// A "cell value" conditional format on `sqref`, comparing with 0 by `operator`.
+fn sign_alarm(sqref: &str, operator: ConditionalFormattingOperatorValues) -> ConditionalFormatting {
+    let mut f = Formula::default();
+    f.set_string_value("0");
+    let mut rule = ConditionalFormattingRule::default();
+    rule.set_type(ConditionalFormatValues::CellIs)
+        .set_operator(operator)
+        .set_priority(1)
+        .set_formula(f);
+    let mut cf = ConditionalFormatting::default();
+    cf.sequence_of_references_mut().set_sqref(sqref);
+    cf.add_conditional_collection(rule);
+    cf
+}
+
 /// Expenditures with a key column G (header row 1, items 2-4, ▼ End row 5); Adjustments with
 /// one block: Item in A (inputs in rows 2-3) and its check in H; Medium_Term_Cashflow with a
 /// checked row B11:D11 (▶ End in E), whose alarm covers B11:C11 only; Schedule_of_Investments
 /// with a held block (label row 1, investments 2-3, ▼ End row 4) and a planned block (rows
-/// 6-7), and a Term column G and a Name column A spanning both.
+/// 6-7), and a Term column G and a Name column A spanning both. The other alarms: on
+/// Medium_Term_Cashflow, a negative-value grid B15:E16 (▶ End in E) whose alarm covers row 15
+/// only, a check on its own value in J1 and one that reads the wrong cell in J2; on Expenditures,
+/// two counts in T1 (greater than 0, right) and T2 (less than 0, wrong).
 fn workbook() -> Workbook {
     let mut wb = umya_spreadsheet::new_file();
     wb.sheet_mut(0).unwrap().set_name("Expenditures");
@@ -63,9 +82,23 @@ fn workbook() -> Workbook {
             "ABS(B11-INDEX(Inv_PlannedTotals,1,1))>0.5",
         ));
         ws.add_conditional_formatting_collection(alarm("D11", "D11<0"));
+        ws.add_conditional_formatting_collection(sign_alarm(
+            "B15:D15",
+            ConditionalFormattingOperatorValues::LessThan,
+        ));
+        ws.add_conditional_formatting_collection(alarm("J1", "ABS(N(J1))>0.5"));
+        ws.add_conditional_formatting_collection(alarm("J2", "ABS(N(K2))>0.5"));
     }
     {
         let ws = wb.sheet_by_name_mut("Expenditures").unwrap();
+        ws.add_conditional_formatting_collection(sign_alarm(
+            "T1",
+            ConditionalFormattingOperatorValues::GreaterThan,
+        ));
+        ws.add_conditional_formatting_collection(sign_alarm(
+            "T2",
+            ConditionalFormattingOperatorValues::LessThan,
+        ));
         ws.cell_mut("G1").set_value("Key");
         ws.cell_mut("G2")
             .set_formula("B2&C2")
@@ -107,6 +140,11 @@ fn workbook() -> Workbook {
         "MTC_PlannedMaturities",
         "Medium_Term_Cashflow!$B$11:$E$11",
     );
+    name(&mut wb, "MTC_NewInv", "Medium_Term_Cashflow!$B$15:$E$16");
+    name(&mut wb, "Adj_Status", "Medium_Term_Cashflow!$J$1");
+    name(&mut wb, "PB_RFSDifference", "Medium_Term_Cashflow!$J$2");
+    name(&mut wb, "Exp_RFSTotalsCheck", "Expenditures!$T$1");
+    name(&mut wb, "PB_RFSCostCheck", "Expenditures!$T$2");
     wb
 }
 
@@ -144,6 +182,13 @@ fn every_problem_is_reported() {
         "Schedule_of_Investments!A7: a formula is missing (copy it from the row above)",
         "Medium_Term_Cashflow!D11: the cell has lost its alarm (the red format when it differs \
          from Inv_PlannedTotals)",
+        "Medium_Term_Cashflow!B16: the cell has lost its alarm (the red format when it is \
+         negative)",
+        "Medium_Term_Cashflow!D16: the cell has lost its alarm (the red format when it is \
+         negative)",
+        "Medium_Term_Cashflow!J2: the cell has lost its alarm (the red format when it is not 0)",
+        "Expenditures!T2: the cell has lost its alarm (the red format when a year's cost differs)",
+        "PB_RFSBalanceCheck: the name is missing",
     ] {
         assert!(has(&p, expected), "{expected} not in {p:#?}");
     }
@@ -160,6 +205,11 @@ fn good_cells_are_not_reported() {
         "Medium_Term_Cashflow!B11",
         "Medium_Term_Cashflow!C11",
         "Medium_Term_Cashflow!E11",
+        "Medium_Term_Cashflow!B15",
+        "Medium_Term_Cashflow!D15",
+        "Medium_Term_Cashflow!E16",
+        "Medium_Term_Cashflow!J1",
+        "Expenditures!T1",
         "Schedule_of_Investments!G1",
         "Schedule_of_Investments!G4",
         "Schedule_of_Investments!G5",

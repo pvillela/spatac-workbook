@@ -109,6 +109,23 @@ Schedule_of_Investments with sorting allowed.
   makes row 12 count a purchase in a row inserted above ▼ End; reads the README link and the
   sorting permission from the saved file; and repeats the earlier regression checks.
 
+## The 2026-12-02 update (design section 19)
+
+`update_20261202.py` starts from the previous build, `_nogit/Spatac-20261130.xlsx`. It inserts a
+blank row on Schedule_of_Investments between the held total (48) and the Planned label, and
+names the five alarm cells that had no name, for `spatac-check`.
+
+```
+/opt/libreoffice26.2/program/python tools/migrate/update_20261202.py _nogit/Spatac-20261130.xlsx OUT.xlsx
+/opt/libreoffice26.2/program/python tools/migrate/verify_20261202.py _nogit/Spatac-20261130.xlsx OUT.xlsx
+```
+
+- `update_20261202.py` writes OUT once and refuses an existing file.
+- `verify_20261202.py` checks that no value changed but for the shift; that row 49 is empty,
+  plain and locked; the names that moved and the new ones; Medium_Term_Cashflow rows 10 and 11
+  against the block totals; the layout, protection and sorting permission; and repeats the
+  earlier regression checks.
+
 ## Checking the layout of any build
 
 Two tools check what a build looks like, not only what it computes (design 17.2). Run both on

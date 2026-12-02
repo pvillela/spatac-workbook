@@ -1744,3 +1744,52 @@ Values unchanged (all three were 2%).
   K200, *RFS_fvalues* BC20) reports exactly those five.
 - The Cover's line 2 no longer cites the policy's section ("(s.3.2)"), as the user's edits to
   the guide had removed such references.
+
+## 19. Revisions of 2026-12-02
+
+Decisions from the session of 2026-12-02, on `docs/archive/defects-20261202.md`. Where this
+section conflicts with sections 1–18, this section wins.
+
+### 19.1 A blank row on Schedule_of_Investments
+
+- A blank row (49) separates the Total of held investments (48) from the Planned label, which
+  moves to row 50. The planned rows are now 51–80, their total 81 and the total cash flows 82.
+  The new row takes the look of row 2 (plain, locked) and the height of the row below it. It
+  lies inside the column names (`Inv_Name` … `Inv_DueYear`, `Inv_YearFlows`), like row 48, and
+  holds nothing.
+- `tools/migrate/update_20261202.py` edits a copy of `_nogit/Spatac-20261130.xlsx`;
+  `verify_20261202.py` checks that every value is unchanged but for the shift, the new row, the
+  names, and Medium_Term_Cashflow rows 10 and 11 against the two block totals.
+
+### 19.2 The documentation
+
+- "Analysing the Reserve Fund Study" is described in terms of its two uses: analysing drafts
+  while the RFS is being approved (the *Adjustments* tab empty, so every amount is the draft's
+  own), and reviewing the approved RFS in the years between studies, with the Board's
+  adjustments applied. Its questions are split the same way. The new-RFS procedure says that
+  each draft is pasted into a new copy of the workbook by the same steps.
+- The introduction describes each top-level section of the guide and links every page,
+  *The workbook at a glance* included.
+
+### 19.3 `spatac-check` checks every alarm
+
+- The user asked about alarm formats other than Medium_Term_Cashflow row 11. `spatac-check` now
+  checks all ten: *Expenditures* T1, the RFS total row V3:AY3 and the orange shading of
+  `Exp_Adjusted`; *Adjustments* A2; *Medium_Term_Cashflow* row 11 and the grid's negative
+  alarm; *Projected_Balances* F12, I12, `PB_RFSCost` and `PB_RFSDifference`.
+- An alarm is recognised by its rule: a formula that reads the name it is checked against
+  (`Inv_PlannedTotals`, `RFS_Fv_Totals`, `RFS_Fv_Values`, `RFS_Cf_Cost`), a formula on the
+  cell's own value (*Adjustments* A2, `PB_RFSDifference`), or a "cell value greater than / less
+  than 0" rule.
+- The cells are found through names, as everything the tools read (3.4). Five alarm cells had
+  none, so the build adds them: `Exp_RFSTotalsCheck` (T1), `Exp_RFSTotals` (V3:AY3),
+  `Adj_Status` (A2), `PB_RFSCostCheck` (F12), `PB_RFSBalanceCheck` (I12). `spatac-check` reports
+  them missing in older builds.
+
+### 19.4 Rust module layout
+
+- A `mod.rs` or `lib.rs` holds only module declarations, `pub use` re-exports and module
+  documentation (the user). `check` is split into `rules.rs` (what is checked), `problem.rs`
+  and `checks.rs`; `investment_plan` into `extract.rs`, `cover.rs`, `command_line.rs` (output
+  name and dates) and `fonts.rs`; `diff::diff_files` moved to `diff/files.rs`. The public API is
+  unchanged.

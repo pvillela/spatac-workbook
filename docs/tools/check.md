@@ -44,8 +44,18 @@ recalculate it.
   tab.
 - **Validations.** An *Adjustments* input row whose Item, Year from or Year to has lost its
   dropdown, or whose Amount has lost its rule. *Adjustments* is the only tab with validations.
-- **Alarms.** A cell of *Medium_Term_Cashflow* row 11 that has lost the red background format it takes when
-  it disagrees with the planned investments' total on *Schedule_of_Investments*.
+- **Alarms.** A cell that has lost the conditional format that marks it when something is
+  wrong. Every alarm in the workbook is checked:
+  - *Expenditures*: T1, the count of RFS years whose totals don't add up, red above 0; the RFS
+    total row (row 3 of the adjusted RFS block), red where it differs from the vendor's yearly
+    total; and the adjusted amounts, shaded orange where they differ from the RFS;
+  - *Adjustments*: A2, in dark red when rows need attention;
+  - *Medium_Term_Cashflow*: row 11, red where it disagrees with the planned investments' total on
+    *Schedule_of_Investments*; and the planned new investments grid (rows 15–19), red when an
+    amount is negative;
+  - *Projected_Balances*: F12 and I12, the counts of years whose recomputed cost or balance
+    differs from *RFS_cashflow*, red above 0; and the recomputed costs (column C) and balance
+    differences (column I), red in a year that differs.
 - **Protection.** A tab left unprotected (all ten are protected), a formula cell that is
   unlocked, or an *Adjustments* input cell that is locked.
 

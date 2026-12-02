@@ -50,6 +50,8 @@ the workbook as delivered).
 | Name | Range | Meaning |
 |---|---|---|
 | `Exp_Adjusted` | V7:AY250 | Adjusted RFS amount per item and year: the RFS amount with the *Adjustments* tab applied. |
+| `Exp_RFSTotalsCheck` | T1 | The number of years whose RFS total does not add up. |
+| `Exp_RFSTotals` | V3:AY3 | The RFS total (sum of items) per year, checked against the vendor's yearly totals. |
 | `Exp_AdjustedYears` | V6:AY6 | The years of `Exp_Adjusted`: the RFS study year and the 29 after it. Numbers, green and invisible; the headings in row 7 show them as text, so that the column totals do not add them. |
 
 ## *Adjustments* (`Adj_`)
@@ -66,6 +68,7 @@ Each column name runs from the first block's header row (6) to the last block's 
 | `Adj_FromAmount`, `Adj_ToAmount` | F, G | What leaves Year from, in its dollars; what arrives in Year to, in its dollars. |
 | `Adj_Check` | H | The row's check. |
 | `Adj_YearChoices` | J6:J36 (hidden) | The choices for Year from and Year to: **none** and the RFS's 30 years. |
+| `Adj_Status` | A2 | **Checks: OK**, or the number of rows that need attention. |
 
 ## *Medium_Term_Cashflow* (`MTC_`)
 
@@ -97,22 +100,23 @@ The extraction tool keeps these.
 
 | Name | Range | Meaning |
 |---|---|---|
-| `Inv_Name` … `Inv_DueYear` | columns A–L, rows 6–79 | Each investment field, held and planned: one name per column, `Inv_` and a short form of its heading (`Inv_Name`, `Inv_Due`, `Inv_Purchased`, `Inv_Amount`, `Inv_Rate`, `Inv_Compounding`, `Inv_Term`, `Inv_AnnualInterest`, `Inv_MaturityValue`, `Inv_LastYearCash`, `Inv_PurchaseYear`, `Inv_DueYear`). Exception: Book value (D) is `Inv_Amount`. They span the Total of held investments row too (row 48), which is blank in A–L. |
+| `Inv_Name` … `Inv_DueYear` | columns A–L, rows 6–80 | Each investment field, held and planned: one name per column, `Inv_` and a short form of its heading (`Inv_Name`, `Inv_Due`, `Inv_Purchased`, `Inv_Amount`, `Inv_Rate`, `Inv_Compounding`, `Inv_Term`, `Inv_AnnualInterest`, `Inv_MaturityValue`, `Inv_LastYearCash`, `Inv_PurchaseYear`, `Inv_DueYear`). Exception: Book value (D) is `Inv_Amount`. They span the Total of held investments row (48), which is blank in A–L, and the blank row below it (49), too. |
 | `Inv_Held` | A6:X47 | The held investments, from the Held label to ▼ End. |
 | `Inv_HeldTotals` | N48:X48 | Total of the held investments' cash flows per year. |
-| `Inv_Planned` | A50:X79 | The planned investments. |
-| `Inv_PlannedTotals` | N80:X80 | Total of the planned investments' cash flows per year. *Medium_Term_Cashflow* row 11 is checked against it. |
+| `Inv_Planned` | A51:X80 | The planned investments. |
+| `Inv_PlannedTotals` | N81:X81 | Total of the planned investments' cash flows per year. *Medium_Term_Cashflow* row 11 is checked against it. |
 | `Inv_Years` | N5:X5 | The years of the cash-flow columns. |
-| `Inv_YearFlows` | N6:X79 | Cash flows, held and planned. It spans the Total of held investments row (48) too: add up `Inv_HeldFlows` and `Inv_PlannedFlows` instead. |
+| `Inv_YearFlows` | N6:X80 | Cash flows, held and planned. It spans the Total of held investments row (48) and the blank row below it (49) too: add up `Inv_HeldFlows` and `Inv_PlannedFlows` instead. |
 | `Inv_HeldFlows` | N6:X47 | Cash flows, held only. |
-| `Inv_PlannedFlows` | N50:X79 | Cash flows, planned only. |
-| `Inv_Totals` | N81:X81 | Total cash flows per year: the two totals added up. |
+| `Inv_PlannedFlows` | N51:X80 | Cash flows, planned only. |
+| `Inv_Totals` | N82:X82 | Total cash flows per year: the two totals added up. |
 | `Inv_Title` | A1 | The title. |
 
 ## *Projected_Balances* (`PB_`)
 
 | Name | Range | Meaning |
 |---|---|---|
+| `PB_RFSCostCheck`, `PB_RFSBalanceCheck` | F12, I12 | The number of years whose recomputed cost, or balance, differs from *RFS_cashflow*. |
 | `PB_StartYear` | P4 | The year the what-if starts in: the current year. |
 | `PB_OpeningBalance` | P5 | The opening balance of the current year. |
 | `PB_ContribFixedThrough` | P6 | Last year whose contribution increase follows the RFS schedule. |

@@ -47,13 +47,13 @@ rows; never delete it.
   columns after it are calculated.
 - **Total of held investments** (row 48, below ▼ End): the held investments' cash flows by
   year. *Medium_Term_Cashflow* row 10 shows the same figures.
-- **Planned** (rows 50–79): filled automatically, one row for each cell of the
+- **Planned** (rows 51–80, below a blank row and the Planned label): filled automatically, one row for each cell of the
   *Medium_Term_Cashflow* grid (rows 15–19, six year columns: 30 cells). Column M (folded) holds
   the row's **Grid #**: 1–5 are the 1- to 5-year terms in the first year column, 6–10 those in
   the second, and so on. A row is blank when its grid cell is empty, so the list has gaps.
-- **Total of planned investments** (row 80): the planned investments' cash flows by year, for
+- **Total of planned investments** (row 81): the planned investments' cash flows by year, for
   comparison with *Medium_Term_Cashflow* row 11.
-- **Total cash flows** (row 81): the two totals added up.
+- **Total cash flows** (row 82): the two totals added up.
 - **Year columns** (N onward): each investment's cash flows. An annual-interest investment pays
   its interest in each year after purchase and before maturity. In the maturity year it pays
   back its value plus that year's interest.

@@ -19,18 +19,11 @@
 
 pub mod align;
 pub mod compare;
+mod files;
 pub mod formula;
 pub mod markdown;
 pub mod model;
 pub mod protection;
 
 pub use compare::{Options, Report};
-
-use std::path::Path;
-
-/// Compares two workbook files.
-pub fn diff_files(old: &Path, new: &Path, options: Options) -> Result<Report, String> {
-    let a = model::load(old, options.formats)?;
-    let b = model::load(new, options.formats)?;
-    Ok(compare::compare(&a, &b, options))
-}
+pub use files::diff_files;

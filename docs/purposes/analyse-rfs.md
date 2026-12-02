@@ -1,5 +1,23 @@
 # Analysing the Reserve Fund Study
 
+The workbook is used to analyse the RFS in two situations:
+
+- **While the RFS is being approved.** The vendor sends drafts of a new RFS or RFS update until
+  the Board approves one. Each draft is pasted into a new copy of the workbook, as described in
+  [A new Reserve Fund Study](../procedures/new-rfs.md), and examined as this chapter
+  describes. At that stage the *Adjustments* tab should be empty, so every amount on *Expenditures* is
+  the draft's own: the analysis is of the study as the vendor wrote it, and the questions it
+  raises go back to the vendor before the next draft. The draft's funding proposal is checked at
+  the same time: see [Validating the RFS funding proposal](validate-funding.md).
+- **After the study is approved.** Once approved, the RFS stays in the workbook until the
+  next study. Along the way, the Board adjusts the timing and cost of projects, and each change
+  is recorded on the *Adjustments* tab (see [Tracking project timing and
+  cost](track-projects.md)). The workbook shows the RFS with those adjustments applied, beside
+  the RFS's own figures, so that the study can be reviewed in the light of what has changed
+  since it was approved.
+
+## The RFS tabs
+
 The vendor delivers the RFS as a report (PDF) and as a spreadsheet without formulas. The
 spreadsheet's three tabs are pasted, unchanged, into the workbook's RFS tabs.
 
@@ -42,22 +60,37 @@ or its row does not find its amounts (see [The RFS check column](#the-rfs-check-
 
 ## Questions the workbook answers
 
+### While the RFS is being approved
+
+- **Does the draft add up?** On *Expenditures*, T1 (**No. of RFS years where totals don't
+  add-up correctly**) should be 0, and so should every year of row 5, since no adjustments
+  apply yet. A year in row 5 that is not zero means some of the draft's spending that year
+  reaches no row; the [RFS check column](#the-rfs-check-column) shows which items.
 - **What does the RFS expect to spend in a given year, and on what?** On *Expenditures*, use
   the filter button on that year's heading (row 7) of the adjusted RFS block and leave out the
   blanks: untick **(Blanks)** in Excel, **(empty)** in LibreOffice. Only the items with an
-  amount that year remain. An unshaded amount is the RFS's own; an orange one was changed on
-  the *Adjustments* tab. To see only the changed ones, filter the same column by colour
-  (Excel: Filter by Color; LibreOffice: Filter by Color › Background color). Filtering works
-  while the tab is protected; clear the filter afterwards.
+  amount that year remain. Filtering works while the tab is protected; clear the filter
+  afterwards.
 - **Which items drive a heavy year?** For example, in the 2024 study, 2033, with slab and garage
   roof waterproofing and the main roof. Sort that year's column, largest first (sorting needs
   the tab unprotected: see [Filtering and sorting](track-projects.md#filtering-and-sorting)).
-- **How does Spatac's view differ from the RFS?** The shaded amounts of the adjusted block,
-  and the rows of the *Adjustments* tab, which give each change and its reason.
-  *Medium_Term_Cashflow* rows 30–32 compare the yearly totals for the six years of the plan.
 - **What did the study assume?** *RFS_cashflow* rows 6–12 hold its parameters.
   *Projected_Balances* shows what they produce year by year; see the
   [next chapter](validate-funding.md).
+
+### After the study is approved
+
+In the period between the approval of a study and the following study, the Board (through SPATAC) may (and likely will) need to adjust the timing and amounts of some projects.
+
+- **How does the Board's view differ from the RFS?** The shaded amounts of the adjusted block on
+  *Expenditures*, and the rows of the *Adjustments* tab, which give each change and its reason.
+  *Medium_Term_Cashflow* rows 30–32 compare the yearly totals for six years of the plan.
+- **What is now expected in a given year?** Filter that year's column of the
+  adjusted RFS block as above. An unshaded amount is the RFS's own; an orange one was changed on
+  the *Adjustments* tab. To see only the changed ones, filter the same column by colour (Excel:
+  Filter by Color; LibreOffice: Filter by Color › Background color).
+- **Is the fund still on track for the next study?** *Projected_Balances* projects the fund on
+  the adjusted expenditures; see [Projecting future funding](future-funding.md).
 
 ## The RFS check column
 

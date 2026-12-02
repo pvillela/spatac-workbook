@@ -15,9 +15,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The workbook's **Adjustments** tab (design 14): the Board's changes to the RFS, each a move
   between years, an addition or a removal, with its reason, in four blocks by approval year.
   Amounts move at the RFS's own short-term and long-term inflation rates.
-- Schedule_of_Investments totals for the held and the planned investments (rows 48 and 80);
+- Schedule_of_Investments totals for the held and the planned investments (rows 48 and 81);
   Medium_Term_Cashflow row 11 turns red where it differs from the planned total, and
   `spatac-check` checks that alarm (design 18).
+- `spatac-check` checks every alarm and highlight in the workbook, not only Medium_Term_Cashflow
+  row 11; the workbook names the five alarm cells that had no name (design 19).
 - `spatac-check` also checks the formulas of every held and planned investment row on
   Schedule_of_Investments and of the RFS tabs' helper columns.
 - `tools/migrate/doc_refs.py` lists every workbook reference in the documentation with what a
@@ -28,6 +30,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The workbook, 2026-12-02 (design 19): a blank row on Schedule_of_Investments between the held
+  investments' total and the Planned label.
+- The guide: "Analysing the Reserve Fund Study" covers drafts under approval and the years
+  between studies; the introduction describes and links every section.
+- The Rust modules: `mod.rs` and `lib.rs` hold only module declarations and re-exports.
 - The workbook, 2026-11-30 (design 18), from the user's edits: Medium_Term_Cashflow row 12
   deducts the held investments bought in the current year, its years follow the base year, and
   A2's year check is gone; Schedule_of_Investments' inputs are A–F; Adjustments A2 shows

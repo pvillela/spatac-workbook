@@ -3,6 +3,11 @@
 A new RFS or RFS update arrives every three years. The vendor provides a spreadsheet without
 formulas, as well as a report. The spreadsheet replaces the contents of the three RFS tabs.
 
+Before the study is approved, the vendor sends drafts. Paste each draft into a new copy of the
+workbook by the same steps, to analyse it as described in
+[Analysing the Reserve Fund Study](../purposes/analyse-rfs.md); the approved study is pasted
+the same way once more.
+
 ## 1. Check the layout
 
 The workbook reads the vendor's figures from fixed places, through defined names:
