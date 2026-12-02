@@ -148,15 +148,57 @@ fn spatac_shaped() -> Workbook {
     wb
 }
 
-fn run(test: &str) -> Workbook {
+/// Writes `wb` as a source and extracts its plan; returns the plan's path, or the refusal.
+fn extract_from(test: &str, wb: &Workbook) -> Result<PathBuf, String> {
     let d = std::env::temp_dir().join(format!("plan-tests-{}-{test}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).unwrap();
     let src: PathBuf = d.join("Spatac-20261121.xlsx");
     let out = d.join("InvestmentPlan-20261121.xlsx");
-    umya_spreadsheet::writer::xlsx::write(&spatac_shaped(), &src).unwrap();
-    extract(&src, &out, "2026-11-21").unwrap();
+    umya_spreadsheet::writer::xlsx::write(wb, &src).unwrap();
+    extract(&src, &out, "2026-11-21").map(|_| out)
+}
+
+fn run(test: &str) -> Workbook {
+    let out = extract_from(test, &spatac_shaped()).unwrap();
     umya_spreadsheet::reader::xlsx::read(&out).unwrap()
+}
+
+#[test]
+fn a_cell_showing_an_error_is_refused() {
+    let mut wb = spatac_shaped();
+    // A formula within the kept tabs, which stays a formula, showing an error.
+    formula(&mut wb, "Medium_Term_Cashflow", "C5", "1/0", "#DIV/0!");
+    wb.sheet_by_name_mut("Medium_Term_Cashflow")
+        .unwrap()
+        .cell_mut("C5")
+        .cell_value_mut()
+        .set_error("#DIV/0!");
+    let err = extract_from("error", &wb).unwrap_err();
+    assert!(
+        err.contains("Medium_Term_Cashflow!C5 holds the error #DIV/0!"),
+        "{err}"
+    );
+}
+
+#[test]
+fn each_name_is_defined_once_and_only_if_used() {
+    let out = extract_from("names", &spatac_shaped()).unwrap();
+    let file = std::fs::File::open(&out).unwrap();
+    let mut zip = zip::ZipArchive::new(file).unwrap();
+    let mut xml = String::new();
+    std::io::Read::read_to_string(&mut zip.by_name("xl/workbook.xml").unwrap(), &mut xml).unwrap();
+    let re = regex::Regex::new(r#"<definedName [^>]*?name="([^"]+)""#).unwrap();
+    let mut names: Vec<&str> = re
+        .captures_iter(&xml)
+        .map(|c| c.get(1).unwrap().as_str())
+        .collect();
+    let all = names.len();
+    names.sort();
+    names.dedup();
+    assert_eq!(names.len(), all, "a name is defined twice: {xml}");
+    // MTC_CashSection is used by the extraction only, by no kept formula.
+    assert!(!names.contains(&"MTC_CashSection"), "{names:?}");
 }
 
 #[test]

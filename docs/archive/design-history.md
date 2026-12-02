@@ -1793,3 +1793,55 @@ section conflicts with sections 1–18, this section wins.
   and `checks.rs`; `investment_plan` into `extract.rs`, `cover.rs`, `command_line.rs` (output
   name and dates) and `fonts.rs`; `diff::diff_files` moved to `diff/files.rs`. The public API is
   unchanged.
+
+## 20. The DS review of 2026-12-02
+
+Decisions on `docs/archive/DS-Review-20261202.md` (Q1–Q15), checked in
+`docs/archive/Claude_Check_of_DS_Review-20261202.md`. The user: fix all fifteen; add a check for
+small planned investments. Where this section conflicts with sections 1–19, this section wins.
+
+### 20.1 The workbook (Q1, Q12)
+
+- `Spatac-20261202b.xlsx`, built by `tools/migrate/update_20261202b.py` from the user's
+  `Spatac-20261202a.xlsx` (their $750 fix: *Medium_Term_Cashflow* C15 320,000 → 319,000, D24
+  311 → 31). *Adjustments* D55:D64's Amount rule reads D55, as blocks 1–3 read their first row;
+  README A27 says "item and description", its row fitted to the longer text.
+  `verify_20261202b.py` checks that no other value changed.
+- `spatac-check` reports an Amount rule whose relative reference is not the first cell of its
+  range ("the input's rule checks another cell").
+
+### 20.2 `spatac-check` (Q2, Q3, Q10, Q14, small investments)
+
+- Every name in `docs/reference/names.md` is required (141); a test keeps the list in
+  `rules.rs` and the page in step. A name pointing at `#REF!` is reported once, as broken.
+- Every formula cell on every tab must be locked, except a cell with the input look (yellow):
+  the user's own formulas in input cells (*Expenditures* O, *Adjustments* D) and
+  *Projected_Balances* P8:P10's default formulas.
+- Problems are listed in the workbook's tab order, then by row; missing tabs and names last.
+- A planned new investment on *Medium_Term_Cashflow*'s grid of $1 to $999 in whole dollars is a
+  problem (the user, after the $750 investment). 0.21 rounds to 0 and passes.
+
+### 20.3 The guide (Q8, Q9, Q11)
+
+- Two terms, defined in "Validating the RFS funding proposal" (the user chose the first, Claude
+  proposed it): **the last year of the study's 30-year horizon** (2053 for the 2024 study) and
+  **the last year projected by the vendor** (2073, the end of *RFS_cashflow* and
+  *Projected_Balances*). *Projected_Balances* P6 is set to the latter to follow the schedule
+  throughout; the what-if summary runs to the former plus the years between updates.
+- The RFS block's closing balance is read by *Medium_Term_Cashflow* rows 34–36 and the
+  what-if's column V; the guide says so.
+- `install.md`: `bash scripts/gen-notices.sh` before `cargo build --release`.
+- `check.md` and `investment-plan.md` follow 20.1, 20.2 and 20.4; the Investment Plan chapter
+  says to recheck the 5-year investments whenever held investments or cash change.
+
+### 20.4 `spatac-investment-plan` (Q4, Q7, Q15)
+
+- Any cell of the plan showing an error, formula or constant, stops the extraction.
+- The cloned tabs' names are dropped; the plan defines each name its formulas use, once. The
+  2026-12-02 plan has four: `Inv_HeldFlows`, `Inv_Years`, `MTC_NewInv`, `MTC_Years`.
+
+### 20.5 `xlsx-diff` (Q5) and the notices (Q13)
+
+- Tab visibility is read from `xl/workbook.xml` (`src/diff/sheet_state.rs`): umya-spreadsheet
+  does not read it, so a hidden tab went unreported.
+- `about.md.hbs` names all three binaries; `THIRD-PARTY-NOTICES.md` was regenerated.

@@ -65,7 +65,9 @@ which are calculated as whatever cash is left:
 
 - **First year:** it rounds the **5-year** investments to buy to a round amount.
 - **Later years:** it brings a trivial calculated 5-year investment (absolute value under
-  $1,000) to zero, adjusting the cash instead.
+  $1,000) to zero, adjusting the cash instead. Recheck it whenever held investments or cash
+  change: a new held investment changes later years' maturities, and with them the 5-year
+  investment. [`spatac-check`](../tools/check.md) reports one between $1 and $1,000.
 
 Type a number. It changes the **Closing cash balance** by the same amount: a negative
 adjustment leaves closing cash that much below the minimum. A negative amount in

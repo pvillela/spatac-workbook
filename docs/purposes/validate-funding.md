@@ -8,16 +8,19 @@ and whether the vendor's arithmetic holds.
 
 ## The two projections
 
-*Projected_Balances* has one row per year of the study: for example, 2024 to 2073 for the 2024
-study. Years past the study's 30-year horizon (rows 44–63) are shaded light grey. It holds two
+*Projected_Balances* has one row per year from the study year through **the last year projected
+by the vendor** on *RFS_cashflow*: for example, 2024 to 2073 for the 2024 study. Years after
+**the last year of the study's 30-year horizon** (2053 for the 2024 study; rows 44–63) are
+shaded light grey. It holds two
 projection blocks side by side:
 
 - **Columns B–M, the RFS:** the vendor's projection, recomputed in the workbook. Its expected
   costs add up the items of *RFS_fvalues* for each year. The other inputs are read from
   *RFS_cashflow*: its interest rates (G7:G8), its contribution increases (K9:K12), its opening
   balance (C11) and its present contribution (C12). Contributions, interest and balances are
-  worked out here. The block exists to check the vendor's arithmetic (see below); nothing else
-  in the workbook reads it. This chapter is about it.
+  worked out here. The block exists to check the vendor's arithmetic (see below). Its closing
+  balance is also read for comparison, by *Medium_Term_Cashflow*'s RFS versus projected fund
+  balance rows and by the what-if's Difference from RFS balance column; nothing else reads it. This chapter is about it.
 - **Columns O–Z, the what-if:** Spatac's projection, based on revised expenditures and the
   contribution increases you choose. It is described in
   [Projecting future funding](future-funding.md).
@@ -65,8 +68,8 @@ study) in study-year dollars. Both projections compare each year's balance with 
 | K, X | balance minus the minimum inflated to that year; |
 | L, Y | balance in study-year dollars minus the minimum (PV margin). |
 
-The summary above the RFS block (B4:G7) gives, for each margin over the study's first 30 years
-(for example, 2024–2053 for the 2024 study), its lowest value and its first negative value, each
+The summary above the RFS block (B4:G7) gives, for each margin through the last year of the
+study's 30-year horizon (for example, 2024–2053 for the 2024 study), its lowest value and its first negative value, each
 with its year ("none" when the margin never goes negative). The what-if has a summary of its own;
 see [Projecting future funding](future-funding.md#the-result).
 

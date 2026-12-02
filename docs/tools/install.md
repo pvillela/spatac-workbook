@@ -33,11 +33,16 @@ each time.
 
 ## Building from source (for maintainers)
 
-With Rust installed:
+With Rust installed, generate the third-party notices that release builds embed, then build:
 
 ```
+bash scripts/gen-notices.sh
 cargo build --release
 ```
+
+The notices file is not kept in the repository, so a fresh checkout needs the first command,
+and so does any change to the dependencies (`Cargo.lock`). Without it the release build stops
+and says so. Debug builds (`cargo build`) do not need it.
 
 The tools are written to `target/release/`, without a version in their names
 (`xlsx-diff`, `spatac-investment-plan`, `spatac-check`).

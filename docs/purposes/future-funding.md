@@ -9,7 +9,8 @@ replacement costs.
 
 The what-if has the same columns as the RFS block to its left and computes each year the same
 way: see [The two projections](validate-funding.md#the-two-projections). It reads the RFS's
-figures from the RFS tabs, never from the RFS block.
+figures from the RFS tabs, never from the RFS block; only its Difference from RFS balance column
+(V) compares its balance with the RFS block's.
 
 ## Spatac's revisions
 
@@ -19,7 +20,7 @@ figures from the RFS tabs, never from the RFS block.
   year.
 - **Expenditures:** Spatac's, from *Expenditures*: the current year's **Current estimate**, and
   for later years the **adjusted RFS** amounts (the RFS with the *Adjustments* tab applied)
-  through the end of the study's 30-year span. Years after the span use the sum of the RFS
+  through the last year of the study's 30-year horizon. Later years use the sum of the RFS
   items.
 - **Contributions:** the increases follow the RFS schedule through P6, then the increases in
   P7:P10. The first year's contributions grow from *RFS_cashflow*'s contributions for the year
@@ -34,7 +35,7 @@ the vendor's in each year.
 |---|---|
 | P4 | The year the projection starts: the current year (*Settings* B4). Calculated. |
 | P5 | The opening balance of the current year, from the prior year's financial statements: cash, less payables and accrued liabilities, plus investment principal and accrued interest. |
-| P6 | The last year whose contribution increase follows the current RFS schedule. Set it to the study's last year (for example, 2073 for the 2024 study) to follow the schedule throughout. |
+| P6 | The last year whose contribution increase follows the current RFS schedule. Set it to the last year projected by the vendor (for example, 2073 for the 2024 study) to follow the schedule throughout. |
 | P7–P9 | The increase in each of the first three years after that: the next study's catch-up period. P8 and P9 hold `=P7`, so the three years rise equally unless you type over them. |
 | P10 | The annual increase after those three years. It holds `=RFS_SubsequentIncrease`, the current study's subsequent increase, unless you type over it. |
 
@@ -47,9 +48,9 @@ per unit per month.
 The summary at R4:W7 gives, for each of the three margins over the minimum (see
 [Margins over the minimum](validate-funding.md#margins-over-the-minimum)), its lowest value and
 its first negative value, each with its year ("none" when the margin never goes negative). It
-covers the current year through the study's last year plus the **Years between RFS updates** on
-*Settings*: for example, 2026–2056 with the 2024 study, 3 years between updates and 2026 as the
-current year. That span covers the 30 years of the next RFS, so the what-if previews it. Its
+covers the current year through the last year of the study's 30-year horizon plus the **Years
+between RFS updates** on *Settings*: for example, 2026–2056 with the 2024 study, 3 years between
+updates and 2026 as the current year. That span covers the 30 years of the next RFS, so the what-if previews it. Its
 heading (R4) shows the span.
 
 A lowest margin below zero means the increases are not enough. Well above zero means they could

@@ -18,7 +18,7 @@ record it:
 | Q | **Working notes**: the running log of updates and sources for the current year's numbers. |
 | S | **Next year**: the adjusted RFS amount for next year, from the block to its right. |
 | T | Above the headings, in T1: the count of years whose RFS totals don't add up (see below). |
-| V onwards | The **adjusted RFS** block: one column per year of the RFS's 30-year span (for example, 2024–2053 for the 2024 study), the RFS amount with the *Adjustments* tab applied. Years before the current year are folded. |
+| V onwards | The **adjusted RFS** block: one column per year of the study's 30-year horizon (for example, 2024–2053 for the 2024 study), the RFS amount with the *Adjustments* tab applied. Years before the current year are folded. |
 
 Columns K and R are empty narrow spacers. Column U contains labels that remain visible when columns V, W, and X are collapsed.
 

@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use umya_spreadsheet::Workbook;
 use umya_spreadsheet::structs::{
     ConditionalFormatValues, ConditionalFormatting, ConditionalFormattingRule, Formula,
-    SequenceOfReferences,
+    SequenceOfReferences, SheetStateValues,
 };
 
 /// A fresh directory for one test's files.
@@ -355,4 +355,26 @@ fn name_on_a_deleted_column_points_at_ref() {
         "{:#?}",
         r.names
     );
+}
+
+#[test]
+fn a_hidden_tab_is_reported() {
+    let mut old = base();
+    old.new_sheet("Notes")
+        .unwrap()
+        .cell_mut("A1")
+        .set_value("x");
+    let mut new = old.clone();
+    new.sheet_by_name_mut("Notes")
+        .unwrap()
+        .set_state(SheetStateValues::Hidden);
+    let r = run("hidden", &old, &new, Options::default());
+    let s = sheet(&r, "Notes");
+    assert!(
+        s.structure
+            .iter()
+            .any(|t| t == "Tab visibility: visible → hidden"),
+        "{s:#?}"
+    );
+    assert!(r.sheets.iter().all(|s| s.name != "Data"), "{r:#?}");
 }

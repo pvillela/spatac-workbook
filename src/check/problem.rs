@@ -3,9 +3,11 @@
 use crate::diff::formula;
 use std::fmt;
 
-/// One problem, at a cell, a tab or a name. Problems sort by tab, then row, then column.
+/// One problem, at a cell, a tab or a name. Problems sort by the tab's place in the workbook,
+/// then row, then column; problems with a missing tab or a name come last.
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Problem {
+    tab: usize,
     sheet: String,
     row: u32,
     col: u32,
@@ -14,8 +16,9 @@ pub struct Problem {
 }
 
 impl Problem {
-    pub(super) fn at(sheet: &str, row: u32, col: u32, message: &str) -> Self {
+    pub(super) fn at(tab: usize, sheet: &str, row: u32, col: u32, message: &str) -> Self {
         Problem {
+            tab,
             sheet: sheet.to_owned(),
             row,
             col,
@@ -24,9 +27,11 @@ impl Problem {
         }
     }
 
-    /// A problem with a tab or a name as a whole.
-    pub(super) fn whole(place: &str, message: &str) -> Self {
+    /// A problem with a tab (at its place in the workbook, `usize::MAX` when it is missing) or a
+    /// name (`usize::MAX`) as a whole.
+    pub(super) fn whole(tab: usize, place: &str, message: &str) -> Self {
         Problem {
+            tab,
             sheet: place.to_owned(),
             row: 0,
             col: 0,

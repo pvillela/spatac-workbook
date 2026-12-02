@@ -90,7 +90,10 @@ pub fn extract(source: &Path, output: &Path, generated_on: &str) -> Result<Summa
     let mut used_names = BTreeSet::new();
     for (sheet, keep) in [(MTC, mtc_keep), (SCHEDULE, inv_keep)] {
         let mut ws = wb.sheet_by_name(sheet).expect("checked above").clone();
+        // The names come back below, once each: only those the kept formulas use (design 20.4).
+        ws.defined_names_mut().clear();
         trim(&mut ws, keep);
+        refuse_errors(&ws)?;
         convert_formulas(&mut ws, &names, &mut used_names, &mut summary)?;
         restyle(
             &mut ws,
@@ -246,10 +249,7 @@ fn convert_formulas(
                 value.set_value_bool(b);
             }
             CellRawValue::Error(e) => {
-                return Err(format!(
-                    "{sheet}!{} holds the error {e}; recalculate and save the workbook first",
-                    formula::cell_name(coord.1, coord.0)
-                ));
+                return Err(error_message(&sheet, coord, &e.to_string()));
             }
             CellRawValue::Empty => {
                 value.set_value_string("");
@@ -258,6 +258,34 @@ fn convert_formulas(
         summary.formulas_to_values += 1;
     }
     Ok(())
+}
+
+/// Refuses a plan with a cell, formula or constant, that shows an error (design 20.4).
+fn refuse_errors(ws: &Worksheet) -> Result<(), String> {
+    let mut errors: Vec<((u32, u32), String)> = ws
+        .cells()
+        .iter()
+        .filter_map(|c| match c.cell_value().raw_value() {
+            CellRawValue::Error(e) => Some((
+                (c.coordinate().row_num(), c.coordinate().col_num()),
+                e.to_string(),
+            )),
+            _ => None,
+        })
+        .collect();
+    errors.sort();
+    match errors.first() {
+        Some(((r, c), e)) => Err(error_message(ws.name(), (*c, *r), e)),
+        None => Ok(()),
+    }
+}
+
+/// The refusal for a cell at `coord` (column, row) that shows the error `e`.
+fn error_message(sheet: &str, coord: (u32, u32), e: &str) -> String {
+    format!(
+        "{sheet}!{} holds the error {e}; fix it in the source workbook, recalculate and save it",
+        formula::cell_name(coord.1, coord.0)
+    )
 }
 
 /// Blanks out string literals, so that text inside quotes is not taken for a name.

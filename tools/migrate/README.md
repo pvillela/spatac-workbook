@@ -126,6 +126,20 @@ names the five alarm cells that had no name, for `spatac-check`.
   against the block totals; the layout, protection and sorting permission; and repeats the
   earlier regression checks.
 
+## The 2026-12-02b update (design section 20)
+
+`update_20261202b.py` starts from the user's `_nogit/Spatac-20261202a.xlsx`. It anchors the
+fourth Adjustments block's Amount rule on its own row and corrects README A27.
+
+```
+/opt/libreoffice26.2/program/python tools/migrate/update_20261202b.py _nogit/Spatac-20261202a.xlsx OUT.xlsx
+/opt/libreoffice26.2/program/python tools/migrate/verify_20261202b.py _nogit/Spatac-20261202a.xlsx OUT.xlsx
+```
+
+- `verify_20261202b.py` checks that no value changed but README A27; the four Amount rules, from
+  the saved file; no planned investment under $1,000; the layout, protection and sorting; and
+  repeats the earlier regression checks.
+
 ## Checking the layout of any build
 
 Two tools check what a build looks like, not only what it computes (design 17.2). Run both on

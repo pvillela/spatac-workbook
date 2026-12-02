@@ -4,7 +4,8 @@ use spatac_workbook::check::check;
 use umya_spreadsheet::Workbook;
 use umya_spreadsheet::structs::{
     ConditionalFormatValues, ConditionalFormatting, ConditionalFormattingOperatorValues,
-    ConditionalFormattingRule, DefinedName, Formula,
+    ConditionalFormattingRule, DataValidation, DataValidationValues, DataValidations, DefinedName,
+    Formula, PatternValues,
 };
 
 fn name(wb: &mut Workbook, n: &str, address: &str) {
@@ -86,6 +87,23 @@ fn workbook() -> Workbook {
             "B15:D15",
             ConditionalFormattingOperatorValues::LessThan,
         ));
+        // Planned investments: 750 in C16 is too small; 0.4 (B15) shows as 0; 5,000 (D15) is fine.
+        ws.cell_mut("C16").set_value_number(750);
+        ws.cell_mut("B15").set_value_number(0.4);
+        ws.cell_mut("D15").set_value_number(5000);
+        // An unlocked formula (K5), and one with the input look (K6), which is the user's.
+        for at in ["K5", "K6"] {
+            ws.cell_mut(at)
+                .set_formula("1+1")
+                .set_formula_result_default("2");
+            ws.style_mut(at).protection_mut().set_locked(false);
+        }
+        ws.style_mut("K6")
+            .fill_mut()
+            .pattern_fill_mut()
+            .set_pattern_type(PatternValues::Solid)
+            .foreground_color_mut()
+            .set_argb_str("FFFFF2CC");
         ws.add_conditional_formatting_collection(alarm("J1", "ABS(N(J1))>0.5"));
         ws.add_conditional_formatting_collection(alarm("J2", "ABS(N(K2))>0.5"));
     }
@@ -123,6 +141,14 @@ fn workbook() -> Workbook {
         ws.cell_mut("H2")
             .set_formula("A2")
             .set_formula_result_default("");
+        // The Amount rule of D2:D3 reads the row below (D3), not its own.
+        let mut dv = DataValidation::default();
+        dv.set_type(DataValidationValues::Custom)
+            .set_formula1("AND(ISNUMBER(D3),D3>0)");
+        dv.sequence_of_references_mut().set_sqref("D2:D3");
+        let mut dvs = DataValidations::default();
+        dvs.add_data_validation_list(dv);
+        ws.set_data_validations(dvs);
         // H3 is missing, and H2 is unlocked.
         ws.style_mut("H2").protection_mut().set_locked(false);
         // Adjustments is left unprotected.
@@ -140,6 +166,7 @@ fn workbook() -> Workbook {
         "MTC_PlannedMaturities",
         "Medium_Term_Cashflow!$B$11:$E$11",
     );
+    name(&mut wb, "MTC_Years", "Medium_Term_Cashflow!#REF!");
     name(&mut wb, "MTC_NewInv", "Medium_Term_Cashflow!$B$15:$E$16");
     name(&mut wb, "Adj_Status", "Medium_Term_Cashflow!$J$1");
     name(&mut wb, "PB_RFSDifference", "Medium_Term_Cashflow!$J$2");
@@ -149,11 +176,15 @@ fn workbook() -> Workbook {
 }
 
 fn problems(test: &str) -> Vec<String> {
+    problems_of(test, &workbook())
+}
+
+fn problems_of(test: &str, wb: &Workbook) -> Vec<String> {
     let d = std::env::temp_dir().join(format!("check-tests-{}-{test}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).unwrap();
     let path = d.join("Spatac-20261124.xlsx");
-    umya_spreadsheet::writer::xlsx::write(&workbook(), &path).unwrap();
+    umya_spreadsheet::writer::xlsx::write(wb, &path).unwrap();
     check(&path)
         .unwrap()
         .iter()
@@ -189,6 +220,11 @@ fn every_problem_is_reported() {
         "Medium_Term_Cashflow!J2: the cell has lost its alarm (the red format when it is not 0)",
         "Expenditures!T2: the cell has lost its alarm (the red format when a year's cost differs)",
         "PB_RFSBalanceCheck: the name is missing",
+        "Medium_Term_Cashflow!C16: a planned investment of 750 is under $1,000: adjust the cash \
+         so that it is zero",
+        "Medium_Term_Cashflow!K5: a formula cell is unlocked",
+        "MTC_Years: the name points at #REF!",
+        "Adjustments!D2: the input's rule checks another cell (copy the rule of another block)",
     ] {
         assert!(has(&p, expected), "{expected} not in {p:#?}");
     }
@@ -209,6 +245,9 @@ fn good_cells_are_not_reported() {
         "Medium_Term_Cashflow!D15",
         "Medium_Term_Cashflow!E16",
         "Medium_Term_Cashflow!J1",
+        "Medium_Term_Cashflow!K6",
+        "Medium_Term_Cashflow!B15",
+        "Medium_Term_Cashflow!D15",
         "Expenditures!T1",
         "Schedule_of_Investments!G1",
         "Schedule_of_Investments!G4",
@@ -222,6 +261,24 @@ fn good_cells_are_not_reported() {
         );
     }
     assert!(!p.iter().any(|x| x.starts_with("Expenditures:")));
+    assert!(!has(&p, "MTC_Years: the name is missing"), "{p:#?}");
+}
+
+#[test]
+fn problems_follow_the_tab_order() {
+    let p = problems("tabs");
+    let first = |prefix: &str| p.iter().position(|x| x.starts_with(prefix)).unwrap();
+    let last = |prefix: &str| p.iter().rposition(|x| x.starts_with(prefix)).unwrap();
+    // Expenditures, Adjustments, Medium_Term_Cashflow, Schedule_of_Investments, as in the file.
+    assert!(last("Expenditures!") < first("Adjustments!"), "{p:#?}");
+    assert!(
+        last("Adjustments!") < first("Medium_Term_Cashflow!"),
+        "{p:#?}"
+    );
+    assert!(
+        last("Medium_Term_Cashflow!") < first("Schedule_of_Investments!"),
+        "{p:#?}"
+    );
 }
 
 #[test]
@@ -238,4 +295,17 @@ fn problems_are_in_sheet_and_row_order() {
         })
         .collect();
     assert!(rows.windows(2).all(|w| w[0] <= w[1]), "{adj:#?}");
+}
+
+#[test]
+fn a_deleted_block_name_is_reported() {
+    // Inv_Held is read only to find the held block, not by any formula check's own column.
+    let mut wb = workbook();
+    wb.defined_names_mut().retain(|d| d.name() != "Inv_Held");
+    let p = problems_of("block-name", &wb);
+    assert!(has(&p, "Inv_Held: the name is missing"), "{p:#?}");
+    assert!(!has(
+        &problems("block-name-kept"),
+        "Inv_Held: the name is missing"
+    ));
 }

@@ -51,6 +51,6 @@ The tool refuses to generate a plan under certain conditions, producing the foll
 
 - "has no defined name …": the workbook is not a restructured Spatac workbook, or a name was
   deleted. See the [reference](../reference/names.md).
-- "holds the error …": a cell the plan needs shows an error. Fix it in the source workbook, save, and
-  run again.
+- "holds the error …": a cell of the plan shows an error, whether a formula or a typed value.
+  Fix it in the source workbook, recalculate, save, and run again.
 - "exists; pass --force": an InvestmentPlan for that date is already there.

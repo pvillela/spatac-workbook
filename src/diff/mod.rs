@@ -24,6 +24,7 @@ pub mod formula;
 pub mod markdown;
 pub mod model;
 pub mod protection;
+mod sheet_state;
 
 pub use compare::{Options, Report};
 pub use files::diff_files;

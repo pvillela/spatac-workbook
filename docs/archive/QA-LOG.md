@@ -1130,3 +1130,19 @@ Claude proposed D24 = 1,061.21 and a check for investments under $1,000. **User:
 your options. I have created an updated version Spatac-20261202a.xlsx": *Medium_Term_Cashflow*
 C15 320,000 → 319,000 and D24 311 → 31, leaving D19 at 0.21. `spatac-check` finds no problems
 in it.
+
+### The DS review (2026-12-02, continued)
+
+**User:** review `DS-Review-20261202.md` and report disagreements. **Claude:** all fifteen
+findings correct; severity disputed for Q2 (in part) and Q5; Q6 already fixed by the user; Q8
+needs a decision about P6 (`Claude_Check_of_DS_Review-20261202.md`). **User:** "What do you
+need from me?" **Claude:** which findings to fix, the Q8 terms, and whether to add a check for
+small investments. **User:** "1: all; 2: I suggest "Study's last required year" and "Last year
+projected by the vendor", but let me know if you have better suggestions; 3: add a check."
+**Claude** proposed "the last year of the study's 30-year horizon" for the first. **User** asked
+what "Projected_Balances P6 currently gives 2073 as its example" meant (**Claude:** the guide's
+P6 row, not the cell), then: "For the current workbook, Projected_Balances runs through 2073. I
+like your term "the last year of the study's 30-year horizon" better than mine. Proceed".
+
+During the work: *Expenditures* O and *Adjustments* D hold the user's own formulas in input
+cells, unlocked; the lock check exempts every yellow cell rather than listing names (20.2).

@@ -38,12 +38,13 @@ recalculate it.
   Other formulas are not checked for gaps: the remaining columns of *Projected_Balances*
   (increases, rates, margins), and the headings and summaries above the blocks. *README*, *RFS_cashflow* and *Settings* hold no
   formulas.
-- **Names.** A defined name the workbook relies on that is missing, or that points at `#REF!`
-  because the cells it named were deleted.
+- **Names.** A defined name that is missing, or that points at `#REF!` because the cells it
+  named were deleted. Every name in the [reference](../reference/names.md) is required.
 - **Errors.** A cell whose last calculated result is an error, such as `#N/A` or `#REF!`, on any
   tab.
 - **Validations.** An *Adjustments* input row whose Item, Year from or Year to has lost its
-  dropdown, or whose Amount has lost its rule. *Adjustments* is the only tab with validations.
+  dropdown, or whose Amount has lost its rule or has a rule that checks another cell than the
+  one typed into. *Adjustments* is the only tab with validations.
 - **Alarms.** A cell that has lost the conditional format that marks it when something is
   wrong. Every alarm in the workbook is checked:
   - *Expenditures*: T1, the count of RFS years whose totals don't add up, red above 0; the RFS
@@ -56,12 +57,19 @@ recalculate it.
   - *Projected_Balances*: F12 and I12, the counts of years whose recomputed cost or balance
     differs from *RFS_cashflow*, red above 0; and the recomputed costs (column C) and balance
     differences (column I), red in a year that differs.
+- **Small planned investments.** A planned new investment on *Medium_Term_Cashflow*'s grid
+  (rows 15–19) between $1 and $1,000 in whole dollars. The rule is to bring such an investment to
+  zero by adjusting the cash: see
+  [The adjustment to minimum cash balance](../purposes/investment-plan.md#the-adjustment-to-minimum-cash-balance).
 - **Protection.** A tab left unprotected (all ten are protected), a formula cell that is
-  unlocked, or an *Adjustments* input cell that is locked.
+  unlocked on any tab, or an *Adjustments* input cell that is locked. A formula in a yellow input
+  cell is the user's and may be unlocked: one typed into an estimate, or *Projected_Balances*
+  P8:P10, which hold a formula until typed over.
 
 ## The report
 
-Every problem is listed, by tab and cell, in the order of the tabs and rows:
+Every problem is listed, by tab and cell, in the order of the tabs in the workbook and then of
+the rows; problems with a missing tab or a name come last:
 
 ```
 Spatac-20261124.xlsx: 3 problem(s)

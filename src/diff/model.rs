@@ -177,6 +177,8 @@ pub fn load(path: &Path, with_styles: bool) -> Result<Book, String> {
     }
     // Unlocked cells come from the file itself: umya loses a style's protection (protection.rs).
     let unlocked = super::protection::unlocked_cells(path)?;
+    // So do the tabs' states: umya does not read them (sheet_state.rs).
+    let states = super::sheet_state::sheet_states(path)?;
     let none = BTreeSet::new();
     let mut sheets = Vec::new();
     for ws in wb.sheet_collection() {
@@ -190,12 +192,21 @@ pub fn load(path: &Path, with_styles: bool) -> Result<Book, String> {
             });
         }
         let unlocked = unlocked.get(ws.name()).unwrap_or(&none);
-        sheets.push(load_sheet(ws, with_styles, unlocked));
+        let state = states
+            .get(ws.name())
+            .cloned()
+            .unwrap_or_else(|| "visible".to_owned());
+        sheets.push(load_sheet(ws, with_styles, unlocked, state));
     }
     Ok(Book { sheets, names })
 }
 
-fn load_sheet(ws: &Worksheet, with_styles: bool, unlocked_cells: &BTreeSet<(u32, u32)>) -> Sheet {
+fn load_sheet(
+    ws: &Worksheet,
+    with_styles: bool,
+    unlocked_cells: &BTreeSet<(u32, u32)>,
+    state: String,
+) -> Sheet {
     let mut cells: BTreeMap<(u32, u32), Cell> = BTreeMap::new();
     let mut arrays: Vec<(u32, u32, String)> = Vec::new();
     for c in ws.cells() {
@@ -392,11 +403,6 @@ fn load_sheet(ws: &Worksheet, with_styles: bool, unlocked_cells: &BTreeSet<(u32,
         .and_then(|v| v.pane())
         .filter(|p| format!("{:?}", p.state()).starts_with("Frozen"))
         .map(|p| (p.vertical_split() as u32, p.horizontal_split() as u32));
-
-    let state = match ws.sheet_state() {
-        "" => "visible".to_owned(),
-        s => s.to_owned(),
-    };
 
     Sheet {
         name: ws.name().to_owned(),

@@ -30,6 +30,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The DS review of 2026-12-02 (design 20). The workbook (`Spatac-20261202b`): the fourth
+  Adjustments block's Amount rule reads its own row; README's RFS check text says "description".
+  `spatac-check`: requires every documented name, reports a `#REF!` name once, checks every
+  formula cell's lock, follows the tab order, checks the Amount rules' anchor, and reports
+  planned investments under $1,000. `spatac-investment-plan`: refuses a plan with an error cell,
+  and defines each used name once. `xlsx-diff`: reports hidden tabs. The notices name all three
+  tools. The guide: two named year spans, what reads the RFS block, the notices step of a build.
 - The workbook, 2026-12-02 (design 19): a blank row on Schedule_of_Investments between the held
   investments' total and the Planned label.
 - The guide: "Analysing the Reserve Fund Study" covers drafts under approval and the years
