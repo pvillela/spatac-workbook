@@ -1,6 +1,6 @@
 //! Investment Plan extraction.
 //!
-//! [`extract`] reads a Spatac workbook and writes the Investment Plan as a workbook of its own,
+//! [`extract()`] reads a Spatac workbook and writes the Investment Plan as a workbook of its own,
 //! for the Board, the Treasurer and the broker (Reserve Fund Investment Policy s.3.2):
 //!
 //! - **Cover**: what the plan is, the source file, when it was generated, the base year, lines
