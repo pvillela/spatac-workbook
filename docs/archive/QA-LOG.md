@@ -1146,3 +1146,16 @@ like your term "the last year of the study's 30-year horizon" better than mine. 
 
 During the work: *Expenditures* O and *Adjustments* D hold the user's own formulas in input
 cells, unlocked; the lock check exempts every yellow cell rather than listing names (20.2).
+
+### Testing, CI and the records (2026-12-03)
+
+**User:** "I assume you tested all code changes." **Claude:** listed the automated and real-file
+tests per tool, and two gaps: no end-to-end hidden-tab test for `xlsx-diff`, no real workbook with
+a newly required name deleted. **User:** "Add the missing tests and amend the commit." Done
+(b4ccc18; design 20.6). **User** pasted a CI failure: `cargo doc` found the ambiguous link
+[`extract`]. **Claude** fixed it as [`extract()`], ran every CI step locally (mdbook not
+installed), and said it had not run `cargo doc` with CI's flags before. **User:** "new commit"
+(8ae1451). **User:** "Why didn't you also update the handoff, the design history, and the Q&A
+log?" **Claude:** it had treated the records as end-of-session work and not part of each change.
+**User:** "yes, but why do I need to tell you to do these things?" **Claude:** no rule said so;
+it saved one (every commit updates the three records) and updated them.

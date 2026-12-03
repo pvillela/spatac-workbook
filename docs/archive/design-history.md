@@ -1845,3 +1845,14 @@ small planned investments. Where this section conflicts with sections 1–19, th
 - Tab visibility is read from `xl/workbook.xml` (`src/diff/sheet_state.rs`): umya-spreadsheet
   does not read it, so a hidden tab went unreported.
 - `about.md.hbs` names all three binaries; `THIRD-PARTY-NOTICES.md` was regenerated.
+
+### 20.6 Tests and the CI gate (2026-12-03)
+
+- Each fix of 20.4 and 20.5, and each name the check requires, has an automated test: a hidden tab
+  diffed end to end (`tests/diff.rs`), a deleted block name (`Inv_Held`, `tests/check.rs`). A
+  test of a fix is shown to fail with the fix taken out.
+- Every step of `.github/workflows/ci.yml` and `docs.yml` is run locally before a commit, with
+  CI's flags. `cargo doc` with `-D rustdoc::broken_intra_doc_links` is the only check that sees
+  an ambiguous intra-doc link: moving `extract` into `extract.rs` made [`extract`] in
+  `investment_plan/mod.rs` name both the module and the function; it links [`extract()`].
+- Every commit updates the handoff, this record and `QA-LOG.md`.
